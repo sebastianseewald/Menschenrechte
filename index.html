@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menschenrechte – Grundlagen, Weltlage &amp; Berufspraxis | BFS Thüringen</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            paperAlt: '#F3EFEA',
+            ink: '#1E293B',
+            inkMuted: '#475569',
+            terracotta: {
+              DEFAULT: '#C2593F',
+              light: '#FDF3F0',
+              dark: '#9E422B',
+            },
+            sage: {
+              DEFAULT: '#2A6F68',
+              light: '#EFF7F6',
+              dark: '#1E524D',
+            },
+            indigoProf: {
+              DEFAULT: '#4F46E5',
+              light: '#EEF2FF',
+              dark: '#3730A3',
+            },
+            gold: {
+              DEFAULT: '#D97706',
+              light: '#FFFBEB',
+            }
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(30, 41, 59, 0.06)',
+            card: '0 10px 30px -5px rgba(30, 41, 59, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EFEA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Map pulse animation */
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      70% { transform: scale(1.8); opacity: 0; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+    .hotspot-pulse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseRing 2.4s infinite cubic-bezier(0.24, 0, 0.38, 1);
+    }
+    /* Print Portfolio Styles */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+      }
+      textarea {
+        border: 1px solid #94A3B8 !important;
+        background: #F8FAFC !important;
+        min-height: 120px !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-terracotta-dark">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0 no-print"></div>
+
+  <!-- Confirmation Modal (Replaces confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 id="confirm-title" class="text-lg font-bold text-ink mb-2">Lernstand zurücksetzen?</h3>
+      <p id="confirm-desc" class="text-sm text-inkMuted mb-6 leading-relaxed">
+        Möchtest du wirklich alle gespeicherten Antworten im Quiz, der Transfer-Matrix, dem Entscheidungslabor und deine Freitext-Fallbearbeitungen löschen?
+      </p>
+      <div class="flex justify-end gap-3">
+        <button type="button" id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          Abbrechen
+        </button>
+        <button type="button" id="confirm-accept-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-terracotta hover:bg-terracotta-dark transition">
+          Ja, zurücksetzen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Sticky Navigation & Progress Header -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Upper row: Brand + Progress + Print Action -->
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-terracotta text-white flex items-center justify-center shadow-xs shrink-0">
+            <!-- Scales & Torch Emblem SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" stroke-opacity="0.35"/>
+              <path d="M12 3v18M5 8h14M5 8l-2 5h4l-2-5zm14 0l-2 5h4l-2-5z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Berufsfachschule Thüringen</span>
+              <span class="hidden sm:inline-block text-slate-300">•</span>
+              <span class="hidden sm:inline-block text-xs font-medium text-inkMuted">Sozialpädagogik &amp; Heilerziehungspflege</span>
+            </div>
+            <h1 class="text-base sm:text-lg font-extrabold text-ink leading-tight">Menschenrechte in Theorie &amp; Berufspraxis</h1>
+          </div>
+        </div>
+
+        <!-- Progress Indicator & Portfolio Export -->
+        <div class="flex items-center gap-3 sm:gap-4 ml-auto">
+          <div class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 flex items-center gap-3 shadow-2xs">
+            <div>
+              <div class="flex items-center justify-between gap-3 text-xs font-semibold">
+                <span class="text-inkMuted">Lernfortschritt</span>
+                <span id="progress-percent" class="text-terracotta font-bold">0%</span>
+              </div>
+              <div class="w-24 sm:w-32 h-2 bg-slate-100 rounded-full overflow-hidden mt-1">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-terracotta via-sage to-indigoProf transition-all duration-500 rounded-full" style="width: 0%"></div>
+              </div>
+            </div>
+            <span id="progress-detail" class="hidden md:inline-block text-xs text-slate-500 border-l border-slate-200 pl-3">0/4 Übungen</span>
+          </div>
+
+          <button type="button" onclick="printPortfolio()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ink text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition shadow-xs cursor-pointer" title="Bearbeitete Fallanalysen als PDF/Druckansicht sichern">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            <span class="hidden sm:inline">Lernportfolio drucken</span>
+            <span class="sm:hidden">Drucken</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lower row: Section Anchors + Specialization Filter -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between py-2 border-t border-slate-100 gap-2">
+        <!-- Navigation Pills -->
+        <nav aria-label="Modulnavigation" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs sm:text-sm font-medium">
+          <a href="#modul-1" class="nav-link px-3 py-1.5 rounded-lg text-inkMuted hover:text-ink hover:bg-paperAlt whitespace-nowrap transition">1. Ideengeschichte</a>
+          <a href="#modul-2" class="nav-link px-3 py-1.5 rounded-lg text-inkMuted hover:text-ink hover:bg-paperAlt whitespace-nowrap transition">2. AEMR 1948 &amp; Recht</a>
+          <a href="#modul-3" class="nav-link px-3 py-1.5 rounded-lg text-inkMuted hover:text-ink hover:bg-paperAlt whitespace-nowrap transition">3. Berufspraxis (SP/HEP)</a>
+          <a href="#modul-4" class="nav-link px-3 py-1.5 rounded-lg text-inkMuted hover:text-ink hover:bg-paperAlt whitespace-nowrap transition">4. Internationale Lage</a>
+          <a href="#modul-5" class="nav-link px-3 py-1.5 rounded-lg bg-terracotta/10 text-terracotta-dark font-semibold hover:bg-terracotta/20 whitespace-nowrap transition">5. Übungswerkstatt (AFB II–III)</a>
+        </nav>
+
+        <!-- Specialization Filter Toggle -->
+        <div class="flex items-center gap-1.5 bg-paperAlt p-1 rounded-xl self-start lg:self-auto" role="group" aria-label="Fachrichtungs-Filter">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 px-2 hidden sm:inline">Fokus:</span>
+          <button type="button" data-filter="all" onclick="setSpecializationFilter('all')" class="spec-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-white text-ink shadow-2xs">
+            Alle Inhalte
+          </button>
+          <button type="button" data-filter="sp" onclick="setSpecializationFilter('sp')" class="spec-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition text-sage hover:bg-white/60">
+            Sozialpädagogik
+          </button>
+          <button type="button" data-filter="hep" onclick="setSpecializationFilter('hep')" class="spec-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition text-indigoProf hover:bg-white/60">
+            Heilerziehungspflege
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Print Header (Only visible when printing) -->
+  <div class="hidden print-only border-b-2 border-slate-800 pb-4 mb-6">
+    <div class="flex justify-between items-end">
+      <div>
+        <p class="text-xs uppercase tracking-widest font-bold text-slate-600">Berufsfachschule Thüringen • Lernportfolio Menschenrechte</p>
+        <h1 class="text-2xl font-bold mt-1">Menschenrechte – Grundlagen, Weltlage &amp; Berufspraxis</h1>
+      </div>
+      <div class="text-right text-xs text-slate-600">
+        <p>Name: ____________________________</p>
+        <p class="mt-1">Klasse / Fachrichtung: ______________</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-card border border-slate-200/70 overflow-hidden no-print">
+      <!-- Decorative background blobs -->
+      <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-terracotta/5 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-sage/5 blur-2xl pointer-events-none"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+        <!-- Left Text Column -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-terracotta-light text-terracotta border border-terracotta/20">
+              Vertiefungsmodul • Vorkenntnisse AEMR vorausgesetzt
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sage-light text-sage">
+              Sozialpädagogik
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigoProf-light text-indigoProf">
+              Heilerziehungspflege
+            </span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight leading-[1.15]">
+            Vom historischen Freiheitsversprechen zum <span class="text-terracotta">menschenrechtlichen Kompass</span> im Berufsalltag.
+          </h2>
+
+          <p class="text-base sm:text-lg text-inkMuted leading-relaxed">
+            Ihr habt die 30 Artikel der <strong>Allgemeinen Erklärung der Menschenrechte (AEMR)</strong> bereits kennengelernt. Auf dieser Lernplattform geht es nun einen entscheidenden Schritt weiter: Wir untersuchen die philosophischen Bruchlinien ihrer Entstehung, ihre völkerrechtliche Bindungskraft, globale Gefährdungslagen sowie konkrete <strong>ethische Spannungsfelder in Kita, Jugendhilfe und Eingliederungshilfe</strong>.
+          </p>
+
+          <!-- Key Competence Badges -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="p-3.5 rounded-2xl bg-paper border border-slate-200/80">
+              <p class="text-xs font-bold uppercase tracking-wider text-terracotta">Analyse</p>
+              <p class="text-sm font-semibold text-ink mt-0.5">Ideengeschichte &amp; Rechtsnatur</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-paper border border-slate-200/80">
+              <p class="text-xs font-bold uppercase tracking-wider text-sage">Transfer</p>
+              <p class="text-sm font-semibold text-ink mt-0.5">UN-KRK, UN-BRK &amp; Tripelmandat</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-paper border border-slate-200/80">
+              <p class="text-xs font-bold uppercase tracking-wider text-indigoProf">Urteilsbildung</p>
+              <p class="text-sm font-semibold text-ink mt-0.5">Dilemmata &amp; Prüfungsfälle</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#modul-1" class="px-5 py-3 rounded-xl bg-terracotta text-white font-semibold text-sm hover:bg-terracotta-dark transition shadow-sm">
+              Lernreise starten
+            </a>
+            <a href="#modul-5" class="px-5 py-3 rounded-xl bg-paperAlt text-ink font-semibold text-sm hover:bg-slate-200/70 transition border border-slate-200">
+              Direkt zur Übungswerkstatt
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Custom Editorial SVG Illustration: Dignity, Diversity & Universal Protection -->
+        <div class="lg:col-span-5">
+          <div class="bg-paper rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-inner">
+            <svg viewBox="0 0 460 380" class="w-full h-auto" role="img" aria-label="Illustration: Menschenwürde, Vielfalt und universeller Schutz der Menschenrechte">
+              <defs>
+                <linearGradient id="heroBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FDF3F0"/>
+                  <stop offset="50%" stop-color="#EFF7F6"/>
+                  <stop offset="100%" stop-color="#EEF2FF"/>
+                </linearGradient>
+                <linearGradient id="sunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#F59E0B"/>
+                  <stop offset="100%" stop-color="#C2593F"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Background Canvas -->
+              <rect x="10" y="10" width="440" height="360" rx="24" fill="url(#heroBgGrad)"/>
+
+              <!-- Subtle Globe Meridians -->
+              <g stroke="#CBD5E1" stroke-width="1.2" fill="none" opacity="0.7">
+                <circle cx="230" cy="185" r="135"/>
+                <ellipse cx="230" cy="185" rx="75" ry="135"/>
+                <ellipse cx="230" cy="185" rx="135" ry="52"/>
+                <line x1="95" y1="185" x2="365" y2="185"/>
+                <line x1="230" y1="50" x2="230" y2="320"/>
+              </g>
+
+              <!-- Radiant Dignity Sun / Compass Star -->
+              <circle cx="230" cy="115" r="36" fill="url(#sunGrad)" opacity="0.92"/>
+              <circle cx="230" cy="115" r="46" fill="none" stroke="#C2593F" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <text x="230" y="112" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">ART. 1</text>
+              <text x="230" y="126" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="600" font-size="8.5">WÜRDE</text>
+
+              <!-- Stylized Diverse Human Silhouettes Holding Protective Arc -->
+              <!-- Protective Hands / Arch -->
+              <path d="M90 255 Q230 155 370 255" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M115 275 Q230 190 345 275" fill="none" stroke="#2A6F68" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+
+              <!-- Person 1 (Child / Youth - Sage) -->
+              <circle cx="145" cy="240" r="15" fill="#2A6F68"/>
+              <path d="M123 295 C123 268, 167 268, 167 295 Z" fill="#2A6F68"/>
+
+              <!-- Person 2 (Center Figure - Terracotta) -->
+              <circle cx="230" cy="222" r="18" fill="#C2593F"/>
+              <path d="M202 295 C202 258, 258 258, 258 295 Z" fill="#C2593F"/>
+
+              <!-- Person 3 (Person using wheelchair / diversity - Indigo) -->
+              <circle cx="315" cy="236" r="15" fill="#4F46E5"/>
+              <path d="M296 282 C296 260, 332 260, 334 282 L344 282" fill="none" stroke="#4F46E5" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="314" cy="288" r="13" fill="none" stroke="#1E293B" stroke-width="3"/>
+              <circle cx="314" cy="288" r="4" fill="#4F46E5"/>
+
+              <!-- Bottom Foundation Banner -->
+              <rect x="65" y="310" width="330" height="36" rx="18" fill="#1E293B"/>
+              <text x="230" y="332" text-anchor="middle" fill="#FAF8F5" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.6">
+                UNTEILBAR • UNVERÄUSSERLICH • UNIVERSELL
+              </text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODUL 1: GESCHICHTE DER MENSCHENRECHTE ==================== -->
+    <section id="modul-1" class="scroll-mt-32 space-y-8 no-print">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Modul 01 • Ideengeschichte &amp; Emanzipationskämpfe</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">Geschichte der Menschenrechte im Allgemeinen</h2>
+        </div>
+        <p class="text-sm text-inkMuted max-w-md">
+          Menschenrechte fielen nicht vom Himmel: Sie wurden über Jahrhunderte gegen Willkürherrschaft, Standesprivilegien und Ausschluss erkämpft.
+        </p>
+      </div>
+
+      <!-- Illustrated Milestone Visual Cards (5 Key Epochs) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Milestone 1 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="h-24 rounded-xl bg-amber-50 flex items-center justify-center mb-3 p-2">
+              <!-- Kyros Cylinder & Stoa SVG -->
+              <svg viewBox="0 0 120 80" class="w-full h-full">
+                <rect x="28" y="22" width="64" height="36" rx="12" fill="#D97706" opacity="0.25" stroke="#B45309" stroke-width="2"/>
+                <ellipse cx="28" cy="40" rx="6" ry="18" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+                <ellipse cx="92" cy="40" rx="6" ry="18" fill="#D97706" stroke="#B45309" stroke-width="2"/>
+                <line x1="40" y1="33" x2="80" y2="33" stroke="#92400E" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <line x1="40" y1="41" x2="80" y2="41" stroke="#92400E" stroke-width="1.5" stroke-dasharray="5 2"/>
+                <line x1="40" y1="49" x2="76" y2="49" stroke="#92400E" stroke-width="1.5" stroke-dasharray="2 3"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase text-amber-700">539 v. Chr. &amp; Antike</span>
+            <h3 class="text-sm font-bold text-ink mt-0.5">Kyros-Zylinder &amp; Stoa</h3>
+            <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
+              Frühe Toleranzedikte in Babylon sowie die stoische Philosophie (<em>Kosmopolitismus</em>): Alle Menschen teilen Vernunft (Logos) – allerdings noch ohne einklagbare Rechte für Sklav*innen.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="h-24 rounded-xl bg-slate-100 flex items-center justify-center mb-3 p-2">
+              <!-- Magna Carta & Seal SVG -->
+              <svg viewBox="0 0 120 80" class="w-full h-full">
+                <rect x="34" y="10" width="52" height="58" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+                <line x1="43" y1="22" x2="77" y2="22" stroke="#64748B" stroke-width="2"/>
+                <line x1="43" y1="30" x2="77" y2="30" stroke="#94A3B8" stroke-width="1.5"/>
+                <line x1="43" y1="38" x2="68" y2="38" stroke="#94A3B8" stroke-width="1.5"/>
+                <circle cx="72" cy="54" r="9" fill="#C2593F"/>
+                <path d="M68 62 L66 72 L72 68 L78 72 L76 62" fill="#C2593F"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase text-slate-600">1215 – 1689 England</span>
+            <h3 class="text-sm font-bold text-ink mt-0.5">Magna Carta &amp; Habeas Corpus</h3>
+            <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
+              Begrenzung königlicher Willkür (1215), Schutz vor willkürlicher Verhaftung (<em>Habeas Corpus Act</em> 1679) und Parlamentsrechte (<em>Bill of Rights</em> 1689) – zunächst als Standesrechte.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="h-24 rounded-xl bg-terracotta-light flex items-center justify-center mb-3 p-2">
+              <!-- Enlightenment Compass & Quill SVG -->
+              <svg viewBox="0 0 120 80" class="w-full h-full">
+                <circle cx="52" cy="42" r="24" fill="none" stroke="#C2593F" stroke-width="2"/>
+                <polygon points="52,22 57,42 52,62 47,42" fill="#C2593F"/>
+                <path d="M72 56 Q88 28 96 16 Q82 24 68 48 Z" fill="#1E293B"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase text-terracotta">17. &amp; 18. Jahrhundert</span>
+            <h3 class="text-sm font-bold text-ink mt-0.5">Aufklärung &amp; Naturrecht</h3>
+            <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
+              John Locke (Leben, Freiheit, Eigentum), Rousseau (Gesellschaftsvertrag) und Immanuel Kant: Menschenwürde als absoluter innerer Wert (<em>Selbstzweckformel</em>).
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 4 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="h-24 rounded-xl bg-sage-light flex items-center justify-center mb-3 p-2">
+              <!-- Revolution & Olympe de Gouges SVG -->
+              <svg viewBox="0 0 120 80" class="w-full h-full">
+                <rect x="26" y="14" width="32" height="48" rx="4" fill="#FFFFFF" stroke="#2A6F68" stroke-width="2"/>
+                <rect x="62" y="18" width="32" height="48" rx="4" fill="#2A6F68"/>
+                <text x="42" y="42" text-anchor="middle" font-size="10" font-weight="bold" fill="#2A6F68">1789</text>
+                <text x="78" y="46" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFFFFF">1791</text>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase text-sage">1776 – 1791 Revolutionen</span>
+            <h3 class="text-sm font-bold text-ink mt-0.5">Erklärungen &amp; Olympe de Gouges</h3>
+            <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
+              <em>Virginia Bill of Rights</em> (1776) &amp; Französische Erklärung (1789). Olympe de Gouges deckt 1791 den Ausschluss der Frauen auf; auch Versklavte blieben oft rechtlos.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 5 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="h-24 rounded-xl bg-indigoProf-light flex items-center justify-center mb-3 p-2">
+              <!-- 1948 to UN Conventions SVG -->
+              <svg viewBox="0 0 120 80" class="w-full h-full">
+                <circle cx="60" cy="40" r="26" fill="#4F46E5" opacity="0.15"/>
+                <circle cx="60" cy="40" r="18" fill="none" stroke="#4F46E5" stroke-width="2"/>
+                <path d="M48 40 L56 48 L73 31" fill="none" stroke="#4F46E5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase text-indigoProf">Ab 1948 – Gegenwart</span>
+            <h3 class="text-sm font-bold text-ink mt-0.5">Internationalisierung</h3>
+            <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
+              Nach dem Zivilisationsbruch der Shoah werden Menschenrechte völkerrechtlich verankert (AEMR 1948, UN-Pakte 1966) und für vulnerable Gruppen ausdifferenziert (UN-KRK, UN-BRK).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Epoch Explorer -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-soft">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h3 class="text-lg font-bold text-ink">Interaktive Vertiefung: Ideengeschichtliche &amp; kritische Linien</h3>
+            <p class="text-xs sm:text-sm text-inkMuted">Wähle einen Schwerpunkt, um die philosophische Kernaussage und die historische Ambivalenz zu analysieren.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="epoch-tabs">
+            <button type="button" onclick="selectEpoch(0)" class="epoch-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-terracotta text-white transition">Naturrecht &amp; Kant</button>
+            <button type="button" onclick="selectEpoch(1)" class="epoch-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-paperAlt text-inkMuted hover:text-ink transition">Revolutionen 1776/1789</button>
+            <button type="button" onclick="selectEpoch(2)" class="epoch-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-paperAlt text-inkMuted hover:text-ink transition">Blinde Flecken &amp; Kritik</button>
+            <button type="button" onclick="selectEpoch(3)" class="epoch-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-paperAlt text-inkMuted hover:text-ink transition">Soziale Frage (19. Jh.)</button>
+          </div>
+        </div>
+        <div id="epoch-detail-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start bg-paper rounded-2xl p-5 sm:p-6 border border-slate-200/70">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODUL 2: ENTSTEHUNG & RECHTSNATUR DER AEMR (1948) ==================== -->
+    <section id="modul-2" class="scroll-mt-32 space-y-8 no-print">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Modul 02 • 10. Dezember 1948 &amp; Völkerrecht</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">Entstehung &amp; Rechtsnatur der AEMR</h2>
+        </div>
+        <p class="text-sm text-inkMuted max-w-md">
+          Warum war die AEMR 1948 völkerrechtlich zunächst nicht bindend – und wie wurde sie dennoch zum Fundament des modernen Menschenrechtsschutzes?
+        </p>
+      </div>
+
+      <!-- Historical Trigger + Key Architects -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Context Card -->
+        <div class="lg:col-span-5 bg-ink text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-card">
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-terracotta text-white text-xs font-bold">
+              Antwort auf den Zivilisationsbruch
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold leading-snug">
+              „Nie wieder!“ – Von der UN-Charta (1945) ins Palais de Chaillot (1948)
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Unter dem Eindruck von Zweitem Weltkrieg, nationalsozialistischer Gewaltherrschaft, dem <strong>Holocaust (Shoah)</strong> sowie den NS-Krankenmorden („Aktion T4“) gründeten 51 Staaten 1945 die Vereinten Nationen. Erstmals wurde der Schutz der Menschenrechte nicht mehr als rein innere Angelegenheit eines Staates betrachtet.
+            </p>
+            <div class="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-1.5">
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Historischer Meilenstein</p>
+              <p class="text-sm font-semibold">10. Dezember 1948 in Paris (Palais de Chaillot)</p>
+              <p class="text-xs text-slate-300">
+                Verabschiedung der <strong>UN-Resolution 217 A (III)</strong> mit 48 Ja-Stimmen, 0 Nein-Stimmen und 8 Enthaltungen (u. a. Sowjetblock, Südafrika, Saudi-Arabien).
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-white/15">
+            <p class="text-xs text-slate-300 italic">
+              „Wo beginnen die universellen Menschenrechte? An kleinen Orten, nahe bei zu Hause – so nah und so klein, dass man sie auf keiner Weltkarte finden kann.“ – <strong>Eleanor Roosevelt</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Key Architects Grid -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-soft space-y-5">
+          <div>
+            <h3 class="text-lg font-bold text-ink">Interkulturelle Entstehung: Die Architekt*innen der AEMR</h3>
+            <p class="text-xs sm:text-sm text-inkMuted mt-1">
+              Entgegen dem Vorurteil, die AEMR sei rein „westlich“, wirkten Vertreter*innen aus Nord- und Südamerika, Europa, Asien und dem Nahen Osten mit:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-2xl bg-paper border border-slate-200/80">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-ink">Eleanor Roosevelt (USA)</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-terracotta/10 text-terracotta">Vorsitz</span>
+              </div>
+              <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
+                Leitete die UN-Menschenrechtskommission und vermittelte diplomatisch zwischen den Blöcken des beginnenden Kalten Krieges.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-paper border border-slate-200/80">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-ink">Hansa Mehta (Indien)</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sage/15 text-sage">Geschlechtergerechtigkeit</span>
+              </div>
+              <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
+                Setzte in Art. 1 die Änderung von <em>„all men“</em> zu <em>„all human beings“</em> („Alle Menschen“) durch, damit Frauen nicht sprachlich ausgeschlossen werden.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-paper border border-slate-200/80">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-ink">René Cassin (Frankreich)</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigoProf/10 text-indigoProf">Struktur</span>
+              </div>
+              <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
+                Entwarf die Systematik der AEMR als „Tempel“ mit vier Säulen (Würde, Freiheit, Gleichheit, Brüderlichkeit/Solidarität).
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-paper border border-slate-200/80">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-ink">Peng Chun Chang &amp; Charles Malik</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">China / Libanon</span>
+              </div>
+              <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
+                Brachten konfuzianische Ethik (Mitmenschlichkeit/Verantwortung) und naturrechtlich-humanistische Philosophie ein und verhinderten ideologische Einseitigkeit.
+              </p>
+            </div>
+          </div>
+
+          <!-- Legal Nature Deep-Dive Box -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-terracotta-light/70 border border-terracotta/25 space-y-2">
+            <h4 class="text-sm font-bold text-terracotta-dark flex items-center gap-2">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              Prüfungswissen: Völkerrechtliche Einordnung der AEMR
+            </h4>
+            <p class="text-xs sm:text-sm text-ink leading-relaxed">
+              Formal ist die AEMR eine Resolution der UN-Generalversammlung – also zunächst rechtlich unverbindliches <strong>„Soft Law“</strong> (kein ratifizierter Vertrag). Durch jahrzehntelange Staatenpraxis, Aufnahme in nationale Verfassungen (z. B. Art. 1–19 Grundgesetz) und die Konkretisierung in den <strong>UN-Menschenrechtspakten von 1966</strong> (UN-Zivilpakt &amp; UN-Sozialpakt, zusammen die <em>International Bill of Human Rights</em>) gelten ihre Kernnormen heute jedoch als verbindliches <strong>Völkergewohnheitsrecht</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Infographic: 3 Generations & State Duties Triad -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-soft space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigoProf">Interaktive Systematik-Grafik</span>
+            <h3 class="text-xl font-bold text-ink mt-0.5">Dimensionen der Menschenrechte &amp; Staatliche Pflichtentrias</h3>
+            <p class="text-xs sm:text-sm text-inkMuted mt-1">Klicke auf die Dimensionen oder Pflichtebenen, um Artikelbeispiele und die Bedeutung für soziale Berufe zu entdecken.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Interactive SVG Diagram -->
+          <div class="lg:col-span-6 bg-paper rounded-2xl p-4 border border-slate-200/80">
+            <svg viewBox="0 0 460 320" class="w-full h-auto" role="img" aria-label="Interaktives Schaubild zu den drei Dimensionen und Pflichten der Menschenrechte">
+              <!-- Center Core: Unteilbarkeit -->
+              <circle cx="230" cy="160" r="54" fill="#1E293B"/>
+              <text x="230" y="154" text-anchor="middle" fill="#FAF8F5" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">UNTEILBARKEIT</text>
+              <text x="230" y="170" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9">Alle Rechte greifen</text>
+              <text x="230" y="182" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9">ineinander</text>
+
+              <!-- Connecting Lines -->
+              <line x1="230" y1="106" x2="230" y2="68" stroke="#C2593F" stroke-width="2.5"/>
+              <line x1="183" y1="187" x2="128" y2="225" stroke="#2A6F68" stroke-width="2.5"/>
+              <line x1="277" y1="187" x2="332" y2="225" stroke="#4F46E5" stroke-width="2.5"/>
+
+              <!-- Node 1: 1. Dimension (Top) -->
+              <g onclick="selectDimension('dim1')" class="cursor-pointer group">
+                <rect x="120" y="14" width="220" height="54" rx="14" fill="#C2593F" class="transition opacity-95 group-hover:opacity-100"/>
+                <text x="230" y="36" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5">1. Dimension: Bürgerlich-politisch</text>
+                <text x="230" y="53" text-anchor="middle" fill="#FDF3F0" font-family="Inter, sans-serif" font-size="9.5">Abwehrrechte (Art. 3–21 AEMR)</text>
+              </g>
+
+              <!-- Node 2: 2. Dimension (Bottom Left) -->
+              <g onclick="selectDimension('dim2')" class="cursor-pointer group">
+                <rect x="16" y="225" width="205" height="58" rx="14" fill="#2A6F68" class="transition opacity-95 group-hover:opacity-100"/>
+                <text x="118" y="248" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5">2. Dimension: WSK-Rechte</text>
+                <text x="118" y="265" text-anchor="middle" fill="#EFF7F6" font-family="Inter, sans-serif" font-size="9.5">Teilhabe &amp; Leistung (Art. 22–27 AEMR)</text>
+              </g>
+
+              <!-- Node 3: 3. Dimension & Pflichtentrias (Bottom Right) -->
+              <g onclick="selectDimension('dim3')" class="cursor-pointer group">
+                <rect x="239" y="225" width="205" height="58" rx="14" fill="#4F46E5" class="transition opacity-95 group-hover:opacity-100"/>
+                <text x="341" y="248" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5">3. Dimension &amp; Pflichtentrias</text>
+                <text x="341" y="265" text-anchor="middle" fill="#EEF2FF" font-family="Inter, sans-serif" font-size="9.5">Solidarität + Achten/Schützen/Gewährleisten</text>
+              </g>
+            </svg>
+            <div class="flex justify-center gap-2 mt-2">
+              <button type="button" onclick="selectDimension('dim1')" class="dim-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-terracotta text-white">1. Dimension</button>
+              <button type="button" onclick="selectDimension('dim2')" class="dim-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-slate-200">2. Dimension</button>
+              <button type="button" onclick="selectDimension('dim3')" class="dim-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-slate-200">3. Dim. &amp; Pflichtentrias</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Explanation Box -->
+          <div id="dimension-detail-box" class="lg:col-span-6 bg-paper rounded-2xl p-6 border border-slate-200/80 space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODUL 3: MENSCHENRECHTE IN DER BERUFSPRAXIS ==================== -->
+    <section id="modul-3" class="scroll-mt-32 space-y-8 no-print">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sage">Modul 03 • Sozialpädagogik &amp; Heilerziehungspflege (Thüringen)</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">Menschenrechte als Kompass der Berufspraxis</h2>
+        </div>
+        <p class="text-sm text-inkMuted max-w-md">
+          Soziale Arbeit und Heilerziehungspflege sind international als <strong>Menschenrechtsprofessionen</strong> definiert (IFSW). Was bedeutet das im konkreten Arbeitsalltag?
+        </p>
+      </div>
+
+      <!-- Interactive Triple Mandate Diagram (Staub-Bernasconi) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-soft">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-ink text-white">Theorie-Praxis-Modell nach Silvia Staub-Bernasconi</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-ink">Das Tripelmandat: Warum Fachkräfte keine bloßen Weisungsempfänger sind</h3>
+            <p class="text-sm text-inkMuted leading-relaxed">
+              Im Alltag geraten Fachkräfte oft in Konflikte zwischen den Wünschen der Adressat*innen (z. B. Jugendliche oder Bewohner*innen) und den Vorgaben von Trägern, Kostenträgern oder Behörden. Das <strong>3. Mandat (Menschenrechte &amp; Fachwissenschaft)</strong> legitimiert Fachkräfte, menschenrechtswidrige Anweisungen fachlich begründet zurückzuweisen.
+            </p>
+            <div id="mandate-detail-card" class="p-5 rounded-2xl bg-paper border border-slate-200/90 space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Interactive Triangle SVG -->
+          <div class="lg:col-span-6 bg-paper rounded-2xl p-4 sm:p-6 border border-slate-200/80">
+            <svg viewBox="0 0 460 330" class="w-full h-auto" role="img" aria-label="Interaktives Schaubild zum Tripelmandat">
+              <!-- Triangle Edges -->
+              <polygon points="230,52 75,265 385,265" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+              <line x1="230" y1="52" x2="230" y2="188" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="75" y1="265" x2="230" y2="188" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="385" y1="265" x2="230" y2="188" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+              <!-- Center Profession Node -->
+              <circle cx="230" cy="188" r="38" fill="#1E293B"/>
+              <text x="230" y="185" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="10">FACHKRAFT</text>
+              <text x="230" y="198" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="8.5">SP / HEP</text>
+
+              <!-- Vertex 1: Top - 3. Mandat (Menschenrechte) -->
+              <g onclick="selectMandate(2)" class="cursor-pointer">
+                <rect x="125" y="14" width="210" height="52" rx="14" fill="#C2593F"/>
+                <text x="230" y="36" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5">3. Mandat: Profession &amp; Ethik</text>
+                <text x="230" y="52" text-anchor="middle" fill="#FDF3F0" font-family="Inter, sans-serif" font-size="9.5">Menschenrechte (AEMR, UN-KRK, UN-BRK)</text>
+              </g>
+
+              <!-- Vertex 2: Bottom Left - 1. Mandat (Adressat*innen) -->
+              <g onclick="selectMandate(0)" class="cursor-pointer">
+                <rect x="14" y="242" width="185" height="56" rx="14" fill="#2A6F68"/>
+                <text x="106" y="265" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5">1. Mandat: Adressat*innen</text>
+                <text x="106" y="282" text-anchor="middle" fill="#EFF7F6" font-family="Inter, sans-serif" font-size="9.5">Wille, Bedürfnisse &amp; Autonomie</text>
+              </g>
+
+              <!-- Vertex 3: Bottom Right - 2. Mandat (Gesellschaft/Träger) -->
+              <g onclick="selectMandate(1)" class="cursor-pointer">
+                <rect x="261" y="242" width="185" height="56" rx="14" fill="#4F46E5"/>
+                <text x="353" y="265" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5">2. Mandat: Staat &amp; Träger</text>
+                <text x="353" y="282" text-anchor="middle" fill="#EEF2FF" font-family="Inter, sans-serif" font-size="9.5">Gesetze, Kostenträger, Hausordnung</text>
+              </g>
+            </svg>
+            <div class="flex flex-wrap justify-center gap-2 mt-2">
+              <button type="button" onclick="selectMandate(2)" class="mandate-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-terracotta text-white">3. Mandat (Menschenrechte)</button>
+              <button type="button" onclick="selectMandate(0)" class="mandate-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-slate-200">1. Mandat (Adressat*innen)</button>
+              <button type="button" onclick="selectMandate(1)" class="mandate-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-slate-200">2. Mandat (Staat/Träger)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Columns: Sozialpädagogik (UN-KRK / Thüringen) & Heilerziehungspflege (UN-BRK / BTHG / ThürWTG) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Sozialpädagogik Card -->
+        <div data-spec="sp" class="spec-card bg-white rounded-3xl p-6 sm:p-8 border-2 border-sage/30 shadow-soft space-y-5 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-sage-light text-sage">Fachrichtung Sozialpädagogik</span>
+            <span class="text-xs font-semibold text-inkMuted">UN-KRK • SGB VIII • Thüringer Bildungsplan</span>
+          </div>
+          <h3 class="text-xl font-bold text-ink">Vom Schutzobjekt zum Rechtssubjekt: Kinder- &amp; Jugendrechte</h3>
+          <p class="text-sm text-inkMuted leading-relaxed">
+            Die <strong>UN-Kinderrechtskonvention (UN-KRK, 1989)</strong> konkretisiert die AEMR für alle Menschen unter 18 Jahren. In Thüringen bildet sie zusammen mit dem <strong>SGB VIII (Kinder- und Jugendhilfe)</strong> und dem <strong>Thüringer Bildungsplan bis 18 Jahre</strong> die verbindliche Grundlage für Kitas, Horte und Hilfen zur Erziehung.
+          </p>
+
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-sage-light/60 border border-sage/20">
+              <p class="text-xs font-bold text-sage-dark">Partizipation &amp; Beschwerderecht (Art. 12 UN-KRK / § 45 SGB VIII)</p>
+              <p class="text-xs text-ink mt-1">Kinder und Jugendliche haben das Recht auf Beteiligung an allen sie betreffenden Entscheidungen (z. B. Kinderparlament in der Kita, Hilfeplangespräch § 36 SGB VIII) sowie auf interne und externe Beschwerdeverfahren.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sage-light/60 border border-sage/20">
+              <p class="text-xs font-bold text-sage-dark">Gewaltfreie Erziehung &amp; Schutzkonzepte (Art. 19 UN-KRK / § 1631 Abs. 2 BGB)</p>
+              <p class="text-xs text-ink mt-1">Verbot jeglicher körperlicher Bestrafung, seelischer Verletzungen und entwürdigender Maßnahmen (z. B. „Strafstuhl“, Essenszwang oder Beschämung im Kita-Alltag).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sage-light/60 border border-sage/20">
+              <p class="text-xs font-bold text-sage-dark">Inklusive Bildung &amp; Chancengerechtigkeit (Art. 2, 28, 31 UN-KRK / Art. 26 AEMR)</p>
+              <p class="text-xs text-ink mt-1">Abbau von Bildungsbenachteiligung aufgrund sozialer Herkunft, Sprache oder Aufenthaltsstatus sowie Sicherung des Rechts auf Spiel und Freizeit.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Heilerziehungspflege Card -->
+        <div data-spec="hep" class="spec-card bg-white rounded-3xl p-6 sm:p-8 border-2 border-indigoProf/30 shadow-soft space-y-5 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigoProf-light text-indigoProf">Fachrichtung Heilerziehungspflege</span>
+            <span class="text-xs font-semibold text-inkMuted">UN-BRK • BTHG (SGB IX) • ThürWTG</span>
+          </div>
+          <h3 class="text-xl font-bold text-ink">Paradigmenwechsel: Das menschenrechtliche Modell von Behinderung</h3>
+          <p class="text-sm text-inkMuted leading-relaxed">
+            Die <strong>UN-Behindertenrechtskonvention (UN-BRK, in DE seit 2009)</strong> begründet keine „Sonderrechte“, sondern stellt sicher, dass alle AEMR-Rechte auch für Menschen mit Behinderungen gelten. In Deutschland und Thüringen wird dies durch das <strong>Bundesteilhabegesetz (BTHG)</strong> und das <strong>Thüringer Wohn- und Teilhabegesetz (ThürWTG)</strong> umgesetzt.
+          </p>
+
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-indigoProf-light/60 border border-indigoProf/20">
+              <p class="text-xs font-bold text-indigoProf-dark">Selbstbestimmte Lebensführung &amp; Assistenz (Art. 19 &amp; 12 UN-BRK)</p>
+              <p class="text-xs text-ink mt-1">Abkehr vom bevormundenden Fürsorgedenken: <em>Unterstützte Entscheidungsfindung</em> statt Ersetzungsentscheidung. Freie Wahl von Wohnform, Tagesstruktur und Freizeit.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-indigoProf-light/60 border border-indigoProf/20">
+              <p class="text-xs font-bold text-indigoProf-dark">Freiheit der Person &amp; Schutz vor Zwang (Art. 14, 15, 17 UN-BRK / Art. 3 &amp; 5 AEMR)</p>
+              <p class="text-xs text-ink mt-1">Freiheitsentziehende Maßnahmen (Bettgitter, Fixiergurte, Abschließen von Türen, sedierende Bedarfsmedikation) sind nur als <em>ultima ratio</em> bei akuter Selbst-/Fremdgefährdung und richterlichem Beschluss (§ 1831 BGB) zulässig.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-indigoProf-light/60 border border-indigoProf/20">
+              <p class="text-xs font-bold text-indigoProf-dark">Privatsphäre, Partnerschaft &amp; Sexualität (Art. 22 &amp; 23 UN-BRK / Art. 12 &amp; 16 AEMR)</p>
+              <p class="text-xs text-ink mt-1">Recht auf abgeschlossene Privaträume (Anklopfen!), selbstbestimmte Partnerschaft, Sexualität und Elternschaft auch in besonderen Wohnformen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expandable Practice Vignettes (4 Deep-Dive Case Analyses) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-soft space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Praxis-Vignetten zum Aufklappen</span>
+          <h3 class="text-xl font-bold text-ink mt-0.5">Spannungsfelder im Berufsalltag kritisch durchdenken</h3>
+          <p class="text-xs sm:text-sm text-inkMuted mt-1">Klicke auf eine Praxissituation, um die menschenrechtliche und fachliche Analyse einzublenden.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="vignettes-container">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODUL 4: INTERNATIONALE MENSCHENRECHTSLAGE ==================== -->
+    <section id="modul-4" class="scroll-mt-32 space-y-8 no-print">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Modul 04 • Globale Perspektive &amp; Schutzmechanismen</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">Aktuelle Menschenrechtslage &amp; Verletzungen weltweit</h2>
+        </div>
+        <p class="text-sm text-inkMuted max-w-md">
+          Die AEMR gilt universell – doch weltweit geraten demokratische Räume, Schutzstandards und soziale Rechte unter Druck.
+        </p>
+      </div>
+
+      <!-- Interactive Global Human Rights Thematic Map & Dossier Viewer -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-ink">Interaktiver Themen-Monitor: Sechs globale Brennpunkte</h3>
+            <p class="text-xs sm:text-sm text-inkMuted">Wähle einen Brennpunkt auf der Weltkarte oder über die Themen-Buttons aus (Quellenbasis: UN-Berichte, Amnesty International, Human Rights Watch, DIMR).</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Stylized SVG World Map with Interactive Hotspots -->
+          <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+            <svg viewBox="0 0 640 340" class="w-full h-auto" role="img" aria-label="Interaktive Weltkarte zu aktuellen Menschenrechtsthemen">
+              <!-- Ocean Grid Lines -->
+              <g stroke="#334155" stroke-width="0.7" opacity="0.6">
+                <line x1="0" y1="85" x2="640" y2="85"/>
+                <line x1="0" y1="170" x2="640" y2="170" stroke-dasharray="4 4"/>
+                <line x1="0" y1="255" x2="640" y2="255"/>
+                <line x1="160" y1="0" x2="160" y2="340"/>
+                <line x1="320" y1="0" x2="320" y2="340"/>
+                <line x1="480" y1="0" x2="480" y2="340"/>
+              </g>
+
+              <!-- Simplified Stylized Continents -->
+              <g fill="#1E293B" stroke="#475569" stroke-width="1.2">
+                <!-- North America -->
+                <path d="M55,55 L145,45 L185,85 L165,135 L125,155 L95,130 L65,95 Z"/>
+                <!-- South America -->
+                <path d="M155,175 L205,185 L225,235 L195,305 L170,295 L160,225 Z"/>
+                <!-- Europe -->
+                <path d="M275,55 L355,48 L375,85 L345,115 L285,112 L270,85 Z"/>
+                <!-- Africa -->
+                <path d="M275,125 L350,125 L385,175 L355,265 L315,275 L285,205 L265,165 Z"/>
+                <!-- Asia -->
+                <path d="M365,52 L535,55 L565,115 L515,165 L435,165 L380,120 Z"/>
+                <!-- Oceania / Pacific Islands -->
+                <path d="M495,215 L565,215 L575,265 L510,272 Z"/>
+              </g>
+
+              <!-- Hotspot 1: Shrinking Spaces (Eastern Europe / Global Autocracies) -->
+              <g onclick="selectGlobalIssue(0)" class="cursor-pointer">
+                <circle cx="358" cy="78" r="14" fill="#C2593F" class="hotspot-pulse"/>
+                <circle cx="358" cy="78" r="9" fill="#C2593F" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="358" y="82" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">1</text>
+              </g>
+
+              <!-- Hotspot 2: Flight, Migration & Pushbacks (Mediterranean / Borders) -->
+              <g onclick="selectGlobalIssue(1)" class="cursor-pointer">
+                <circle cx="305" cy="118" r="14" fill="#2A6F68" class="hotspot-pulse"/>
+                <circle cx="305" cy="118" r="9" fill="#2A6F68" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="305" y="122" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">2</text>
+              </g>
+
+              <!-- Hotspot 3: Rights of Persons with Disabilities / Institutionalization -->
+              <g onclick="selectGlobalIssue(2)" class="cursor-pointer">
+                <circle cx="328" cy="92" r="14" fill="#4F46E5" class="hotspot-pulse"/>
+                <circle cx="328" cy="92" r="9" fill="#4F46E5" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="328" y="96" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">3</text>
+              </g>
+
+              <!-- Hotspot 4: Child Rights in Conflict & Poverty Regions -->
+              <g onclick="selectGlobalIssue(3)" class="cursor-pointer">
+                <circle cx="342" cy="175" r="14" fill="#D97706" class="hotspot-pulse"/>
+                <circle cx="342" cy="175" r="9" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="342" y="179" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">4</text>
+              </g>
+
+              <!-- Hotspot 5: Digital Surveillance & AI Discrimination -->
+              <g onclick="selectGlobalIssue(4)" class="cursor-pointer">
+                <circle cx="485" cy="102" r="14" fill="#0EA5E9" class="hotspot-pulse"/>
+                <circle cx="485" cy="102" r="9" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="485" y="106" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">5</text>
+              </g>
+
+              <!-- Hotspot 6: Climate Crisis & Environmental Justice (Pacific / Global South) -->
+              <g onclick="selectGlobalIssue(5)" class="cursor-pointer">
+                <circle cx="545" cy="242" r="14" fill="#10B981" class="hotspot-pulse"/>
+                <circle cx="545" cy="242" r="9" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="545" y="246" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">6</text>
+              </g>
+            </svg>
+
+            <!-- Topic Selector Pills below map -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3" id="global-issue-pills">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Selected Global Issue Analysis Card -->
+          <div id="global-issue-detail" class="lg:col-span-5 bg-paper rounded-2xl p-6 border border-slate-200/80 space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- International & National Protection Mechanisms Bar -->
+        <div class="pt-4 border-t border-slate-200">
+          <h4 class="text-sm font-bold text-ink mb-3">Wie werden Menschenrechte überwacht und durchgesetzt? (Schutzsysteme im Überblick)</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-paper border border-slate-200/80">
+              <span class="text-[11px] font-bold uppercase text-terracotta">UN-Ebene</span>
+              <h5 class="text-sm font-bold text-ink mt-0.5">UN-Menschenrechtsrat &amp; Fachausschüsse</h5>
+              <p class="text-xs text-inkMuted mt-1 leading-relaxed">
+                Im <strong>Universal Periodic Review (UPR)</strong> wird die Menschenrechtslage jedes UN-Staates regelmäßig überprüft. Fachausschüsse (z. B. für UN-KRK und UN-BRK) prüfen Staatenberichte und rügen etwa mangelnde schulische Inklusion oder Förderschulquoten in Deutschland.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-paper border border-slate-200/80">
+              <span class="text-[11px] font-bold uppercase text-indigoProf">Europäische Ebene</span>
+              <h5 class="text-sm font-bold text-ink mt-0.5">EMRK &amp; Europäischer Gerichtshof (EGMR)</h5>
+              <p class="text-xs text-inkMuted mt-1 leading-relaxed">
+                Die <strong>Europäische Menschenrechtskonvention (1950)</strong> schafft das weltweit effektivste Schutzsystem: Einzelpersonen können nach Ausschöpfung des nationalen Rechtswegs vor dem <strong>EGMR in Straßburg</strong> klagen – mit verbindlichen Urteilen für die Mitgliedstaaten.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-paper border border-slate-200/80">
+              <span class="text-[11px] font-bold uppercase text-sage">Nationale Ebene (Deutschland)</span>
+              <h5 class="text-sm font-bold text-ink mt-0.5">Grundgesetz, DIMR &amp; Monitoring-Stellen</h5>
+              <p class="text-xs text-inkMuted mt-1 leading-relaxed">
+                Neben dem Bundesverfassungsgericht überwacht das unabhängige <strong>Deutsche Institut für Menschenrechte (DIMR)</strong> in Berlin als nationale Monitoring-Stelle die Umsetzung von UN-BRK und UN-KRK in Bund und Ländern (inkl. Thüringen).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODUL 5: INTERAKTIVE ÜBUNGSWERKSTATT (MITTEL BIS SCHWIERIG) ==================== -->
+    <section id="modul-5" class="scroll-mt-32 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5 no-print">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Modul 05 • Anforderungsbereiche II &amp; III (Mittel – Schwierig)</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">Interaktive Übungswerkstatt</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="openResetModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 transition">
+            Lernstand zurücksetzen
+          </button>
+        </div>
+      </div>
+
+      <!-- Workshop Navigation Tabs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 no-print" role="tablist">
+        <button type="button" onclick="switchWorkshopTab('quiz')" id="tab-btn-quiz" class="ws-tab p-4 rounded-2xl text-left border-2 border-terracotta bg-white shadow-soft transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-terracotta">Übung A</span>
+            <span id="badge-quiz" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0/10</span>
+          </div>
+          <p class="text-sm font-bold text-ink mt-1">Experten-Quiz</p>
+          <p class="text-xs text-inkMuted mt-0.5">Ideengeschichte, Recht &amp; Transfer</p>
+        </button>
+
+        <button type="button" onclick="switchWorkshopTab('matrix')" id="tab-btn-matrix" class="ws-tab p-4 rounded-2xl text-left border border-slate-200 bg-white hover:border-slate-300 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-sage">Übung B</span>
+            <span id="badge-matrix" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0/6</span>
+          </div>
+          <p class="text-sm font-bold text-ink mt-1">Praxistransfer-Matrix</p>
+          <p class="text-xs text-inkMuted mt-0.5">Artikel &amp; Prinzipien zuordnen</p>
+        </button>
+
+        <button type="button" onclick="switchWorkshopTab('dilemma')" id="tab-btn-dilemma" class="ws-tab p-4 rounded-2xl text-left border border-slate-200 bg-white hover:border-slate-300 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-indigoProf">Übung C</span>
+            <span id="badge-dilemma" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0/2 Fälle</span>
+          </div>
+          <p class="text-sm font-bold text-ink mt-1">Entscheidungslabor</p>
+          <p class="text-xs text-inkMuted mt-0.5">Dilemma-Simulation SP &amp; HEP</p>
+        </button>
+
+        <button type="button" onclick="switchWorkshopTab('casestudy')" id="tab-btn-casestudy" class="ws-tab p-4 rounded-2xl text-left border border-slate-200 bg-white hover:border-slate-300 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-amber-700">Übung D</span>
+            <span id="badge-casestudy" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Prüfung</span>
+          </div>
+          <p class="text-sm font-bold text-ink mt-1">Fallbearbeitung</p>
+          <p class="text-xs text-inkMuted mt-0.5">Freitext &amp; Musterlösung</p>
+        </button>
+      </div>
+
+      <!-- ===== ÜBUNG A: KOMPLEXES EXPERTEN-QUIZ ===== -->
+      <div id="ws-panel-quiz" class="ws-panel bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card space-y-6 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-terracotta-light text-terracotta">Schwierigkeitsgrad: Mittel bis Schwierig</span>
+            <h3 class="text-xl font-bold text-ink mt-1.5">Übung A: Vertiefungs-Quiz (10 Aufgaben)</h3>
+            <p class="text-xs sm:text-sm text-inkMuted">Achte genau auf die Fragestellung: Einige Aufgaben verlangen <strong>eine</strong> beste Antwort, andere sind <strong>Mehrfachauswahl-Aufgaben</strong> (alle zutreffenden Aussagen markieren).</p>
+          </div>
+          <div class="bg-paper px-4 py-2.5 rounded-2xl border border-slate-200 text-right shrink-0">
+            <p class="text-xs text-inkMuted font-medium">Aktuelle Punktzahl</p>
+            <p id="quiz-score-display" class="text-xl font-extrabold text-terracotta">0 / 10 Punkte</p>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="space-y-6">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- ===== ÜBUNG B: PRAXISTRANSFER-MATRIX ===== -->
+      <div id="ws-panel-matrix" class="ws-panel hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card space-y-6 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-sage-light text-sage">Anforderungsbereich II • Transfer</span>
+            <h3 class="text-xl font-bold text-ink mt-1.5">Übung B: Praxistransfer-Matrix (6 komplexe Fallvignetten)</h3>
+            <p class="text-xs sm:text-sm text-inkMuted">Ordne jedem Praxisbeispiel aus Kita, Jugendhilfe, WfbM oder Wohneinrichtung sowohl den <strong>primär betroffenen AEMR-Artikel</strong> als auch das <strong>fachliche Prinzip / die Spezialkonvention</strong> zu.</p>
+          </div>
+          <button type="button" onclick="checkMatrix()" class="px-5 py-2.5 rounded-xl bg-sage text-white text-sm font-semibold hover:bg-sage-dark transition shadow-xs shrink-0">
+            Zuordnung überprüfen
+          </button>
+        </div>
+
+        <div id="matrix-container" class="space-y-4">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <div id="matrix-feedback" class="hidden p-4 rounded-2xl bg-paper border border-slate-200 text-sm"></div>
+      </div>
+
+      <!-- ===== ÜBUNG C: INTERAKTIVES ENTSCHEIDUNGSLABOR ===== -->
+      <div id="ws-panel-dilemma" class="ws-panel hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card space-y-6 no-print">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-indigoProf-light text-indigoProf">Anforderungsbereich III • Ethische Urteilsbildung</span>
+          <h3 class="text-xl font-bold text-ink mt-1.5">Übung C: Interaktives Entscheidungslabor (Dilemma-Simulation)</h3>
+          <p class="text-xs sm:text-sm text-inkMuted">In realen Praxissituationen stehen oft zwei Schutzgüter in Spannung (z. B. Fürsorgepflicht vs. Selbstbestimmung). Durchlaufe beide mehrstufigen Szenarien und prüfe die Folgen deiner Handlungsentscheidungen.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="dilemma-container">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- ===== ÜBUNG D: PRÜFUNGSNAHE FALLBEARBEITUNG (PRINTABLE) ===== -->
+      <div id="ws-panel-casestudy" class="ws-panel hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 no-print">
+          <div>
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800">Anforderungsbereich II–III • Klausur- &amp; Prüfungsniveau</span>
+            <h3 class="text-xl font-bold text-ink mt-1.5">Übung D: Prüfungsnahe Fallbearbeitung (Freitext-Werkstatt)</h3>
+            <p class="text-xs sm:text-sm text-inkMuted">Bearbeite mindestens einen der beiden komplexen Prüfungsfälle (Sozialpädagogik oder Heilerziehungspflege). Deine Eingaben werden automatisch gespeichert und können über <strong>„Lernportfolio drucken“</strong> exportiert werden.</p>
+          </div>
+          <button type="button" onclick="printPortfolio()" class="px-4 py-2.5 rounded-xl bg-ink text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition shrink-0">
+            Ausarbeitung drucken / PDF
+          </button>
+        </div>
+
+        <div id="casestudy-container" class="space-y-8">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-slate-300 mt-20 py-10 border-t border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <p class="text-sm font-bold text-white">Berufsfachschule Thüringen • Fachbereich Sozialwesen</p>
+        <p class="text-xs text-slate-400">
+          Interaktives Lernmodul für die Ausbildungsgänge Sozialpädagogik (Erzieher*innen / Sozialassistent*innen) und Heilerziehungspflege (HEP).
+        </p>
+      </div>
+      <div class="text-xs text-slate-400 space-y-1 sm:text-right">
+        <p>Rechtsgrundlagen: AEMR (1948), UN-KRK, UN-BRK, GG, SGB VIII, BTHG (SGB IX), ThürWTG</p>
+        <p>Hinweis: Alle Fallbeispiele sind didaktisch konstruierte Praxisvignetten.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. DATA REPOSITORY (Epochs, Dimensions, Mandates, Vignettes, Global, Exercises)
+    // -------------------------------------------------------------------------
+
+    const EPOCH_DATA = [
+      {
+        title: "Naturrecht & Immanuel Kants Selbstzweckformel",
+        era: "Aufklärung (17. & 18. Jahrhundert)",
+        badgeColor: "bg-terracotta text-white",
+        coreThesis: "Menschenrechte gelten nicht, weil ein König oder Parlament sie gnädig gewährt, sondern kraft Vernunft und Menschsein selbst (vorstaatliches Naturrecht).",
+        details: [
+          "John Locke (1689) begründete unveräußerliche Rechte auf Leben, Freiheit und Eigentum; verletzt der Staat diesen Gesellschaftsvertrag, entsteht ein Widerstandsrecht.",
+          "Immanuel Kant formulierte in der ‚Grundlegung zur Metaphysik der Sitten‘ (1785) das Kernprinzip moderner Menschenwürde: Ein Mensch darf niemals bloß als Mittel zum Zweck (z. B. als Arbeitskraft, Pflegeobjekt oder Prestigeobjekt einer Einrichtung) behandelt werden, sondern ist stets zugleich Zweck an sich selbst.",
+          "Relevanz für SP & HEP: Kants Selbstzweckformel verbietet jede Instrumentalisierung von Kindern oder Menschen mit Behinderungen für institutionelle Abläufe."
+        ],
+        reflectionQuestion: "Wo drohen Adressat*innen in straff durchgetakteten Kita- oder Heimabläufen zum ‚Mittel für reibungslose Abläufe‘ zu werden?"
+      },
+      {
+        title: "Amerikanische (1776) & Französische Revolution (1789)",
+        era: "Verfassungsrechtliche Positivierung",
+        badgeColor: "bg-sage text-white",
+        coreThesis: "Erstmals werden philosophische Naturrechte in verbindliche staatliche Grundrechtskataloge gegossen.",
+        details: [
+          "Virginia Bill of Rights (12. Juni 1776): ‚Alle Menschen sind von Natur aus gleichermaßen frei und unabhängig und besitzen bestimmte angeborene Rechte...‘ – diente als Vorbild für die US-Unabhängigkeitserklärung.",
+          "Erklärung der Menschen- und Bürgerrechte (26. August 1789, Paris): Proklamiert Freiheit, Gleichheit vor dem Gesetz, Meinungsfreiheit, Unschuldsvermutung und Volkssouveränität.",
+          "Bruchstelle: Die Erklärung von 1789 sprach zwar von ‚Menschen- und Bürgerrechten‘ (Droits de l’homme et du citoyen), meinte faktisch aber meist weiße, besitzende Männer."
+        ],
+        reflectionQuestion: "Warum genügt die bloße Proklamation von ‚Freiheit und Gleichheit‘ auf dem Papier nicht, wenn soziale Machtverhältnisse unangetastet bleiben?"
+      },
+      {
+        title: "Blinde Flecken: Olympe de Gouges, Kolonialismus & Ableismus",
+        era: "Kritische Menschenrechtsgeschichte",
+        badgeColor: "bg-amber-700 text-white",
+        coreThesis: "Die Universalität der Menschenrechte musste gegen den Widerstand ihrer eigenen Verkünder erkämpft werden.",
+        details: [
+          "Olympe de Gouges (1791): Verfasste die ‚Erklärung der Rechte der Frau und Bürgerin‘ (Art. 1: ‚Die Frau ist frei geboren und bleibt dem Manne gleich an Rechten‘). Sie wurde 1793 unter der Jakobinerherrschaft guillotiniert.",
+          "Haitianische Revolution (1791–1804): Versklavte Menschen auf Saint-Domingue (Haiti) erkämpften unter Toussaint Louverture die Abschaffung der Sklaverei – gegen die koloniale Doppelmoral Frankreichs.",
+          "Ausschluss von Menschen mit Behinderungen: Bis ins 20. Jahrhundert wurden Menschen mit Behinderungen oft als ‚unmündige Fürsorgeobjekte‘ angesehen und im Nationalsozialismus systematisch ermordet (‚Aktion T4‘)."
+        ],
+        reflectionQuestion: "Welche gesellschaftlichen Gruppen erleben auch heute noch subtile Formen des Ausschlusses von universellen Rechten?"
+      },
+      {
+        title: "Die Soziale Frage & Industrialisierung (19. Jahrhundert)",
+        era: "Geburt der sozialen Menschenrechte",
+        badgeColor: "bg-indigoProf text-white",
+        coreThesis: "Formale Freiheitsrechte schützen nicht vor Verelendung, Kinderarbeit und Krankheit.",
+        details: [
+          "Durch die Industrialisierung entstanden extreme Armut, 14-Stunden-Arbeitstage und Kinderarbeit in Fabriken.",
+          "Arbeiterbewegungen und Sozialreformer*innen forderten Rechte auf angemessene Entlohnung, Arbeitsschutz, soziale Sicherung und Bildung (Vorläufer der Art. 22–26 AEMR).",
+          "In Deutschland führte dies einerseits zu den Bismarck’schen Sozialversicherungen (1880er) und später zu den sozialen Grundrechten der Weimarer Reichsverfassung (1919)."
+        ],
+        reflectionQuestion: "Inwiefern ist materielle Armut (z. B. Kinderarmut in Deutschland) direkt eine Frage der Verwirklichung von Menschenrechten?"
+      }
+    ];
+
+    const DIMENSION_DATA = {
+      dim1: {
+        badge: "1. Generation / Dimension",
+        badgeClass: "bg-terracotta text-white",
+        title: "Bürgerliche und politische Freiheitsrechte (Abwehrrechte)",
+        articles: "AEMR Art. 3–21 • UN-Zivilpakt (ICCPR, 1966)",
+        explanation: "Diese Rechte schützen das Individuum vor staatlicher Willkür und sichern demokratische Teilhabe: Recht auf Leben, Verbot von Folter, Freiheit der Person, Schutz der Privatsphäre, Meinungs-, Religions- und Versammlungsfreiheit.",
+        triadFocus: "Primäre Staatspflicht: ACHTEN (Respect) – Der Staat muss Eingriffe in diese Freiheitsräume unterlassen.",
+        practiceLink: "In SP & HEP: Schutz der Intimsphäre im Wohnheim (Art. 12 AEMR), Verbot freiheitsentziehender Maßnahmen ohne richterlichen Beschluss (Art. 3/9 AEMR), Meinungsfreiheit von Jugendlichen in der Wohngruppe (Art. 19 AEMR)."
+      },
+      dim2: {
+        badge: "2. Generation / Dimension",
+        badgeClass: "bg-sage text-white",
+        title: "Wirtschaftliche, soziale und kulturelle Rechte (WSK-Rechte)",
+        articles: "AEMR Art. 22–27 • UN-Sozialpakt (ICESCR, 1966)",
+        explanation: "Freiheit bleibt leer ohne materielle und soziale Voraussetzungen. Die WSK-Rechte garantieren soziale Sicherheit, gerechte Arbeitsbedingungen, einen angemessenen Lebensstandard (Nahrung, Wohnung, Gesundheit), Bildung und kulturelle Teilhabe.",
+        triadFocus: "Primäre Staatspflicht: GEWÄHRLEISTEN (Fulfil) – Der Staat muss aktiv Strukturen, Leistungen und Budgets schaffen (z. B. Kitas, inklusive Schulen, Eingliederungshilfe).",
+        practiceLink: "In SP & HEP: Zugang zu inklusiver Bildung (Art. 26 AEMR / Art. 24 UN-BRK), faire Entlohnung und berufliche Perspektiven für Menschen mit Behinderungen (Art. 23 AEMR), Bekämpfung von Kinderarmut (Art. 25 AEMR)."
+      },
+      dim3: {
+        badge: "3. Dimension & Staatliche Pflichtentrias",
+        badgeClass: "bg-indigoProf text-white",
+        title: "Kollektive Solidaritätsrechte & die dreifache Pflichtentrias",
+        articles: "AEMR Art. 28 • UN-Umwelt- & Entwicklungsdeklarationen",
+        explanation: "Die 3. Dimension umfasst Rechte auf Frieden, Entwicklung und eine gesunde Umwelt. Zugleich gilt heute für ALLE Menschenrechte (1. bis 3. Dimension) die völkerrechtliche Pflichtentrias:",
+        triadFocus: "1. ACHTEN (nicht selbst verletzen) • 2. SCHÜTZEN (vor Übergriffen Dritter bewahren, z. B. Kinderschutz / Gewaltschutz) • 3. GEWÄHRLEISTEN (Rechte aktiv ermöglichen).",
+        practiceLink: "In SP & HEP: Schutzkonzepte nach § 45 SGB VIII und Gewaltschutz in Einrichtungen nach ThürWTG setzen genau die staatliche Schutzpflicht (Protect) im Einrichtungsalltag um."
+      }
+    };
+
+    const MANDATE_DATA = [
+      {
+        title: "1. Mandat: Adressat*innen (Hilfe- & Selbstbestimmungsauftrag)",
+        badge: "Klient*innen-Perspektive",
+        color: "text-sage",
+        text: "Erwächst aus den subjektiven Bedürfnissen, Wünschen und Lebenslagen der Kinder, Jugendlichen oder Menschen mit Behinderungen. In der Praxis ist dieser Wille oft erschwert artikulierbar (z. B. bei Kleinkindern oder Menschen mit komplexen Kommunikationsbeeinträchtigungen) und muss durch Unterstützte Kommunikation und feinfühlige Beobachtung erschlossen werden."
+      },
+      {
+        title: "2. Mandat: Gesellschaft, Staat & Träger (Kontroll- & Organisationsauftrag)",
+        badge: "Institutionelle Perspektive",
+        color: "text-indigoProf",
+        text: "Erwächst aus gesetzlichen Vorgaben, Finanzierungslogiken (Kostenträger), Dienstplänen, Hausordnungen und gesellschaftlichen Normalitätserwartungen. Risiko: Wenn Personalmangel oder Sicherheitsdenken dazu führen, dass Bewohner*innen pauschal um 19:30 Uhr ins Bett gebracht oder Ausgänge verboten werden, dominiert das 2. Mandat auf Kosten der Menschenrechte."
+      },
+      {
+        title: "3. Mandat: Profession & Menschenrechte (Ethisch-wissenschaftlicher Kompass)",
+        badge: "Kern des Tripelmandats",
+        color: "text-terracotta",
+        text: "Nach Silvia Staub-Bernasconi ist das 3. Mandat die ‚Schiedsrichter-Instanz‘: Es stützt sich auf fachwissenschaftliche Erkenntnisse und die Menschenrechte (AEMR, UN-KRK, UN-BRK). Es verpflichtet Fachkräfte, fachlich begründet ‚Nein‘ zu sagen, wenn Trägeregoismen, Elternwünsche oder behördliche Sparzwänge die Menschenwürde der Adressat*innen verletzen."
+      }
+    ];
+
+    const VIGNETTES_DATA = [
+      {
+        id: "vig-1",
+        spec: "sp",
+        specLabel: "Sozialpädagogik • Stationäre Jugendhilfe",
+        badgeClass: "bg-sage-light text-sage",
+        title: "Smartwatch-Ortung & Zimmerkontrolle in der Wohngruppe",
+        scenario: "In einer Thüringer Jugendwohngruppe (§ 34 SGB VIII) gab es zuletzt zwei Vorfälle von unangekündigtem Fernbleiben (‚Abgängigkeit‘) bei einer 14-jährigen Jugendlichen. Die Teamleitung schlägt vor, ab sofort alle Zimmer der Jugendlichen zweimal wöchentlich unangekündigt zu durchsuchen und bei Ausgängen eine verpflichtende GPS-Tracking-App auf den Smartphones zu aktivieren.",
+        articles: "Art. 12 AEMR (Schutz der Privatsphäre), Art. 16 UN-KRK (Schutz der Privatsphäre des Kindes), Art. 12 UN-KRK (Partizipation), § 8a / § 45 SGB VIII",
+        analysis: "Pauschale, anlasslose Zimmerdurchsuchungen und lückenloses GPS-Tracking verletzen das Recht auf Privatsphäre (Art. 12 AEMR / Art. 16 UN-KRK) und untergraben das pädagogische Vertrauensverhältnis. Nach dem Verhältnismäßigkeitsprinzip sind Eingriffe nur bei konkreter, akuter Eigen- oder Fremdgefährdung (Schutzauftrag § 8a SGB VIII) und im transparenten Dialog mit der Jugendlichen und den Sorgeberechtigten zulässig – nicht als kollektive Kontrollmaßnahme."
+      },
+      {
+        id: "vig-2",
+        spec: "hep",
+        specLabel: "Heilerziehungspflege • Besondere Wohnform",
+        badgeClass: "bg-indigoProf-light text-indigoProf",
+        title: "Kinderwunsch eines Paares mit kognitiver Beeinträchtigung",
+        scenario: "Herr K. (29) und Frau L. (27), beide mit einer geistigen Behinderung, leben in einer besonderen Wohnform in Thüringen und äußern im Teilhabeplangespräch ihren konkreten Kinderwunsch. Eine Kollegin reagiert im Teamgespräch abwehrend: ‚Das können die beiden doch gar nicht schaffen, wir sollten das mit dem rechtlichen Betreuer unterbinden und auf Verhütung drängen.‘",
+        articles: "Art. 16 AEMR (Recht auf Ehe und Familie), Art. 23 UN-BRK (Achtung der Wohnung und der Familie), Art. 12 UN-BRK (Gleiche Anerkennung vor dem Recht), § 78 SGB IX (Assistenzleistungen)",
+        analysis: "Art. 23 UN-BRK verpflichtet die Vertragsstaaten ausdrücklich, Diskriminierung von Menschen mit Behinderungen in allen Fragen der Ehe, Familie, Elternschaft und Partnerschaft zu beseitigen und angemessene Unterstützung bei der Wahrnehmung elterlicher Pflichten bereitzustellen (z. B. Begleitete Elternschaft). Eine einseitige Verhinderung durch Fachkräfte oder Betreuer wäre ein schwerer Eingriff in die reproduktiven Selbstbestimmungsrechte. Professionell ist eine ergebnisoffene, barrierefreie Beratung (Leichte Sprache) und das Aufzeigen von Unterstützungsangeboten."
+      },
+      {
+        id: "vig-3",
+        spec: "sp",
+        specLabel: "Sozialpädagogik • Kindertagesstätte",
+        badgeClass: "bg-sage-light text-sage",
+        title: "‚Probier-Löffel‘ und Ausschluss vom Nachtisch",
+        scenario: "In einer Kita-Gruppe gilt die ungeschriebene Regel, dass jedes Kind mindestens einen Löffel vom warmen Mittagessen probieren muss, bevor es den Nachtisch (Obst/Joghurt) bekommt. Ein vierjähriger Junge weigert sich unter Tränen, das Gemüse zu probieren, woraufhin ihm der Nachtisch verwehrt wird.",
+        articles: "Art. 1 & 5 AEMR (Würde & Schutz vor erniedrigender Behandlung), Art. 19 UN-KRK (Schutz vor psychischer Gewalt), Art. 24 UN-KRK (Gesundheit), Thüringer Bildungsplan",
+        analysis: "Essenszwang und die Kopplung von Nahrung an Wohlverhalten (Belohnung/Bestrafung mit Essen) stellen eine Form seelischer Gewalt und Machtmissbrauch im Sinne von Art. 19 UN-KRK dar. Kinder haben ein Recht auf körperliche Selbstbestimmung und ein eigenes Sättigungs- und Geschmacksempfinden. Ein menschenrechtsorientiertes Kita-Schutzkonzept trennt Hauptgang und Nachtisch konsequent und gestaltet Mahlzeiten angstfrei."
+      },
+      {
+        id: "vig-4",
+        spec: "hep",
+        specLabel: "Heilerziehungspflege • Wohnen & Gesundheit",
+        badgeClass: "bg-indigoProf-light text-indigoProf",
+        title: "Ungesunde Ernährung bei Diabetes vs. Selbstbestimmung",
+        scenario: "Herr M. (54), Bewohner einer Außenwohngruppe mit leichter geistiger Behinderung und insulinpflichtigem Diabetes Typ 2, kauft sich von seinem eigenen Barbetrag regelmäßig größere Mengen Süßigkeiten und Limonade. Seine Blutzuckerwerte verschlechtern sich. Das Team überlegt, sein Barbetragskonto einzuschränken und seine Einkäufe zu kontrollieren.",
+        articles: "Art. 3 & 17 AEMR (Freiheit & Eigentum), Art. 12 & 25 UN-BRK (Rechtliche Handlungsfähigkeit & Gesundheit), ThürWTG",
+        analysis: "Menschen mit Behinderungen haben – genau wie Menschen ohne Behinderungen – das Recht auf eigene Entscheidungen, einschließlich ‚unvernünftiger‘ Lebensstilentscheidungen (‚Dignity of Risk‘). Eine einseitige Beschlagnahme des Barbetrags ohne Einwilligung oder gerichtliche Grundlage ist rechtswidrig. Fachlich geboten ist hier Unterstützte Entscheidungsfindung: barrierefreie Gesundheitsaufklärung (z. B. Visualisierung der Blutzuckerwerte), gemeinsame Einkaufsplanung und ärztliche Beratung auf Augenhöhe."
+      }
+    ];
+
+    const GLOBAL_ISSUES_DATA = [
+      {
+        id: 0,
+        number: "1",
+        shortTitle: "Shrinking Spaces",
+        color: "#C2593F",
+        region: "Globaler Trend (Osteuropa, Asien, Naher Osten, teils auch EU)",
+        title: "„Shrinking Spaces“ & Einschränkung zivilgesellschaftlicher Freiheiten",
+        articles: "Art. 19 AEMR (Meinungs- & Pressefreiheit) • Art. 20 AEMR (Versammlungs- & Vereinigungsfreiheit)",
+        summary: "Weltweit schränken autoritäre und populistische Regierungen die Handlungsspielräume von NGOs, Journalist*innen, Gewerkschaften und Menschenrechtsverteidiger*innen massiv ein – etwa durch sogenannte ‚Ausländische-Agenten-Gesetze‘, Zensur digitaler Medien und Kriminalisierung friedlicher Proteste.",
+        relevance: "Wo keine unabhängige Presse und Zivilgesellschaft mehr berichten dürfen, bleiben Menschenrechtsverletzungen in Heimen, Gefängnissen oder an Minderheiten unsichtbar."
+      },
+      {
+        id: 1,
+        number: "2",
+        shortTitle: "Flucht & Pushbacks",
+        color: "#2A6F68",
+        region: "EU-Außengrenzen, Mittelmeer, globale Fluchtrouten",
+        title: "Flucht, Migration & rechtswidrige Zurückweisungen (Pushbacks)",
+        articles: "Art. 14 AEMR (Recht auf Asyl) • Art. 3 & 5 AEMR (Recht auf Leben, Verbot unmenschlicher Behandlung) • Genfer Flüchtlingskonvention",
+        summary: "Menschen auf der Flucht vor Krieg, Verfolgung und Perspektivlosigkeit erleben an Außengrenzen dokumentierte Pushbacks ohne individuelle Prüfung ihres Schutzgesuchs (Verstoß gegen das völkerrechtliche Non-Refoulement-Gebot) sowie prekäre Lagerbedingungen.",
+        relevance: "Direkter Bezug zur Jugendhilfe (Unbegleitete minderjährige Geflüchtete – umA nach § 42a SGB VIII) und inklusiven Unterstützung geflüchteter Menschen mit Behinderungen."
+      },
+      {
+        id: 2,
+        number: "3",
+        shortTitle: "Behinderung & Zwang",
+        color: "#4F46E5",
+        region: "Weltweit (inkl. Kritik der UN-Fachausschüsse an Europa)",
+        title: "Institutionalisierung & Zwang gegen Menschen mit Behinderungen",
+        articles: "Art. 1, 3, 5 AEMR • Art. 12, 14, 19, 24 UN-BRK",
+        summary: "Millionen Menschen mit Behinderungen leben weltweit in isolierten Großanstalten ohne Selbstbestimmung über ihren Alltag. Auch in Deutschland kritisiert der UN-BRK-Fachausschuss den langsamen Abbau von Sondereinrichtungen (Förderschulen, Werkstätten, große Wohnheime) sowie psychiatrische Zwangsmaßnahmen.",
+        relevance: "Kernauftrag der Heilerziehungspflege: Deinstitutionalisierung, Personenzentrierung (BTHG) und konsequente Vermeidung von Zwang."
+      },
+      {
+        id: 3,
+        number: "4",
+        shortTitle: "Kinderrechte in Krisen",
+        color: "#D97706",
+        region: "Konflikt- & Armutsregionen weltweit (Subsahara-Afrika, Nahost, Südasien)",
+        title: "Kinderarbeit, Bildungsabbruch & Rekrutierung in bewaffneten Konflikten",
+        articles: "Art. 4 AEMR (Verbot von Sklaverei/Zwangsarbeit) • Art. 25 & 26 AEMR • UN-KRK & Fakultativprotokolle",
+        summary: "Kriege, vertriebene Familien und wirtschaftliche Krisen führen weltweit wieder zu einem Anstieg ausbeuterischer Kinderarbeit, fehlendem Schulzugang – besonders für Mädchen und Kinder mit Behinderungen – sowie zum Einsatz von Kindersoldat*innen.",
+        relevance: "Sensibilisierung für globale Lieferketten (Lieferkettengesetze) und traumasensible Pädagogik bei Kindern mit Kriegs- und Fluchterfahrung."
+      },
+      {
+        id: 4,
+        number: "5",
+        shortTitle: "Digitale Überwachung & KI",
+        color: "#0EA5E9",
+        region: "Global (Überwachungsstaaten & algorithmische Entscheidungssysteme)",
+        title: "Biometrische Massenüberwachung & algorithmische Diskriminierung",
+        articles: "Art. 2 AEMR (Diskriminierungsverbot) • Art. 12 AEMR (Privatsphäre) • Art. 19 AEMR (Informationsfreiheit)",
+        summary: "Gesichtserkennung im öffentlichen Raum, digitale Spähsoftware gegen Oppositionelle und intransparente KI-Systeme bei Behörden- oder Kreditentscheidungen können bestehende Diskriminierungen (z. B. nach Herkunft, Geschlecht oder Behinderung) automatisieren und verstärken.",
+        relevance: "Datenschutz und informationelle Selbstbestimmung von Klient*innen (z. B. digitale Dokumentation in Einrichtungen, Medienpädagogik mit Jugendlichen)."
+      },
+      {
+        id: 5,
+        number: "6",
+        shortTitle: "Klimakrise & Rechte",
+        color: "#10B981",
+        region: "Inselstaaten, Globaler Süden & vulnerable Gruppen weltweit",
+        title: "Klimakrise & Umweltzerstörung als Menschenrechtsbedrohung",
+        articles: "Art. 3 AEMR (Recht auf Leben) • Art. 25 AEMR (Nahrung, Wasser, Wohnen, Gesundheit) • UN-Resolution zum Recht auf eine saubere Umwelt (2022)",
+        summary: "Extremwetter, Dürren und der Anstieg des Meeresspiegels entziehen Millionen Menschen ihre Lebensgrundlage. Der Europäische Gerichtshof für Menschenrechte (EGMR) hat 2024 anerkannt, dass unzureichender Klimaschutz das Recht auf Achtung des Privat- und Familienlebens (Art. 8 EMRK) verletzen kann.",
+        relevance: "Kinder, ältere Menschen und Menschen mit Behinderungen sind von Hitzewellen und Umweltkrisen überproportional betroffen (Klimagerechtigkeit)."
+      }
+    ];
+
+    // 10 Medium-to-Hard Quiz Questions (Single & Multi-select)
+    const QUIZ_QUESTIONS = [
+      {
+        id: "q1",
+        type: "single",
+        difficulty: "Mittel",
+        topic: "Ideengeschichte",
+        question: "Warum verfasste Olympe de Gouges 1791 ihre ‚Erklärung der Rechte der Frau und Bürgerin‘ als Reaktion auf die Französische Erklärung von 1789?",
+        options: [
+          "Weil die Erklärung von 1789 zwar universelle Menschenrechte beanspruchte, Frauen aber faktisch als ‚Passivbürgerinnen‘ von politischen Rechten und Ämtern ausschloss.",
+          "Weil sie die Monarchie in Frankreich wiederherstellen und das Wahlrecht auf den Adel beschränken wollte.",
+          "Weil die Erklärung von 1789 ausschließlich soziale Rechte, aber keinerlei Freiheitsrechte enthielt.",
+          "Weil sie im Auftrag der UN-Menschenrechtskommission eine erste Vorlage für Paris entwarf."
+        ],
+        correct: [0],
+        rationale: "Richtig! Olympe de Gouges entlarvte die Widersprüchlichkeit der Französischen Revolution: Während ‚alle Menschen frei und gleich an Rechten‘ geboren sein sollten, blieben Frauen (ebenso wie versklavte Menschen in den Kolonien) von politischer Mitbestimmung ausgeschlossen."
+      },
+      {
+        id: "q2",
+        type: "single",
+        difficulty: "Schwierig",
+        topic: "Völkerrecht & AEMR",
+        question: "Welche Aussage beschreibt den völkerrechtlichen Status der Allgemeinen Erklärung der Menschenrechte (AEMR) von 1948 am präzisesten?",
+        options: [
+          "Sie war bereits am 10. Dezember 1948 ein ratifizierter völkerrechtlicher Vertrag, aus dem Bürger*innen direkt vor dem Internationalen Strafgerichtshof klagen konnten.",
+          "Sie wurde als rechtlich unverbindliche Resolution der UN-Generalversammlung (‚Soft Law‘) verabschiedet, entfaltete aber durch die UN-Pakte von 1966 und weltweite Staatenpraxis weitgehend den Rang von Völkergewohnheitsrecht.",
+          "Sie gilt rechtlich nur für die 48 Staaten, die 1948 im Palais de Chaillot mit ‚Ja‘ gestimmt haben.",
+          "Sie wurde 2009 durch die UN-Behindertenrechtskonvention vollständig ersetzt und außer Kraft gesetzt."
+        ],
+        correct: [1],
+        rationale: "Genau! Formal war die AEMR als Resolution der Generalversammlung zunächst ‚Soft Law‘. Verbindliche Vertragsstaatenpflichten entstanden erst durch den UN-Zivilpakt und UN-Sozialpakt (1966) sowie regionale Konventionen (wie die EMRK). Dennoch gelten ihre Kernbestimmungen heute als Völkergewohnheitsrecht."
+      },
+      {
+        id: "q3",
+        type: "multi",
+        difficulty: "Schwierig",
+        topic: "Pflichtentrias & Dimensionen",
+        question: "Mehrfachauswahl: Welche Aussagen zur staatlichen Pflichtentrias (Achten – Schützen – Gewährleisten) und den Dimensionen der Menschenrechte treffen zu? (Wähle alle richtigen Aussagen)",
+        options: [
+          "Die Pflicht zum ‚Schützen‘ (Protect) verpflichtet den Staat, Menschen auch vor Übergriffen nichtstaatlicher Dritter zu bewahren (z. B. durch Kinderschutz und Gewaltschutzkonzepte).",
+          "Wirtschaftliche, soziale und kulturelle Rechte (2. Dimension, z. B. Art. 25/26 AEMR) sind weniger wichtig als bürgerliche Abwehrrechte und können beliebig ausgesetzt werden.",
+          "Die Pflicht zum ‚Gewährleisten‘ (Fulfil) verlangt aktive staatliche Strukturen und Leistungen, etwa ein inklusives Bildungssystem oder soziale Sicherung.",
+          "Die Pflicht zum ‚Achten‘ (Respect) bedeutet, dass staatliche Organe selbst keine ungerechtfertigten Eingriffe in Freiheitsrechte vornehmen dürfen."
+        ],
+        correct: [0, 2, 3],
+        rationale: "Richtig! Nach der Wiener Weltmenschenrechtskonferenz (1993) sind alle Menschenrechte unteilbar und gleichrangig (Aussage 2 ist daher falsch). Die Pflichtentrias aus Achten (Respect), Schützen (Protect) und Gewährleisten (Fulfil) gilt für alle Menschenrechtsdimensionen."
+      },
+      {
+        id: "q4",
+        type: "single",
+        difficulty: "Mittel",
+        topic: "Entstehungsgeschichte 1948",
+        question: "Welchen entscheidenden Beitrag leistete die indische Delegierte Hansa Mehta bei der Ausarbeitung von Artikel 1 der AEMR?",
+        options: [
+          "Sie setzte durch, dass die Formulierung ‚All men are born free and equal‘ in ‚All human beings are born free and equal‘ geändert wurde.",
+          "Sie formulierte das Recht auf Urlaub und Freizeit in Artikel 24.",
+          "Sie verhinderte, dass das Recht auf Eigentum in die AEMR aufgenommen wurde.",
+          "Sie leitete als Vorsitzende die Abschlussabstimmung im Palais de Chaillot."
+        ],
+        correct: [0],
+        rationale: "Richtig! Hansa Mehta argumentierte überzeugend, dass ‚all men‘ in vielen Ländern als Ausschluss von Frauen interpretiert würde – so entstand das geschlechtergerechte ‚All human beings‘ (‚Alle Menschen‘)."
+      },
+      {
+        id: "q5",
+        type: "single",
+        difficulty: "Schwierig",
+        topic: "Berufspraxis & Tripelmandat",
+        question: "Nach Silvia Staub-Bernasconi besitzen Soziale Arbeit und Heilerziehungspflege ein ‚Tripelmandat‘. Welche Funktion erfüllt das 3. Mandat in einem Praxiskonflikt?",
+        options: [
+          "Es verpflichtet Fachkräfte, im Zweifel immer den wirtschaftlichen Vorgaben des Einrichtungsträgers Vorrang zu geben.",
+          "Es bildet mit Fachwissenschaft und Menschenrechten einen eigenständigen ethischen Maßstab, um unzulässige Aufträge von Trägern, Behörden oder Eltern fachlich begründet zurückzuweisen.",
+          "Es regelt ausschließlich die Zusammenarbeit zwischen Ärzt*innen und Pflegekassen.",
+          "Es ersetzt die gesetzliche Aufsichtspflicht in Kitas und Wohngruppen."
+        ],
+        correct: [1],
+        rationale: "Exakt! Das 3. Mandat (Profession: Wissenschaft + Menschenrechte) gibt Fachkräften eine eigenständige professionelle Legitimation gegenüber dem 1. Mandat (Wünsche der Adressat*innen) und dem 2. Mandat (Gesellschaft/Träger)."
+      },
+      {
+        id: "q6",
+        type: "single",
+        difficulty: "Schwierig",
+        topic: "Heilerziehungspflege & UN-BRK",
+        question: "In einer besonderen Wohnform für Menschen mit geistiger Behinderung wird nachts routinemäßig die Ausgangstür des Wohnbereichs abgeschlossen, ‚damit niemand wegläuft und sich verletzt‘. Wie ist dies menschenrechtlich und rechtlich einzuordnen?",
+        options: [
+          "Dies ist durch die allgemeine Fürsorgepflicht der Einrichtung jederzeit gedeckt.",
+          "Es handelt sich um eine pauschale freiheitsentziehende Maßnahme (FeM), die Art. 3 & 9 AEMR sowie Art. 14 UN-BRK verletzt, sofern keine akute Gefährdung im Einzelfall und kein richterlicher Beschluss (§ 1831 BGB) vorliegen.",
+          "Es ist zulässig, sobald die Heimleitung dies in die Hausordnung schreibt.",
+          "Es verstößt nur gegen das Arbeitsrecht, berührt aber keine Menschenrechte."
+        ],
+        correct: [1],
+        rationale: "Richtig! Routinemäßiges Abschließen aus Personalmangel oder abstrakter Sorge ist eine unzulässige Freiheitsentziehung. Freiheitsentziehende Maßnahmen erfordern eine individuelle Prüfung milderer Mittel, eine konkrete erhebliche Selbstgefährdung und grundsätzlich eine richterliche Genehmigung."
+      },
+      {
+        id: "q7",
+        type: "multi",
+        difficulty: "Schwierig",
+        topic: "Sozialpädagogik & UN-KRK",
+        question: "Mehrfachauswahl: Welche Praxisbeispiele setzen die UN-Kinderrechtskonvention (UN-KRK) und das SGB VIII im Sinne der Menschenrechte fachgerecht um? (Wähle alle richtigen Aussagen)",
+        options: [
+          "Eine Kita etabliert ein altersgerechtes Beschwerdeverfahren (z. B. Kummerkasten mit Symbolen & Kinderkonferenz) nach § 45 Abs. 2 SGB VIII.",
+          "In einem Hilfeplangespräch (§ 36 SGB VIII) wird ein 13-jähriger Jugendlicher bewusst nicht eingeladen, um ihn vor unangenehmen Themen zu schützen.",
+          "Fachkräfte verzichten konsequent auf Beschämung, Ausgrenzung (‚Stille Treppe‘) und Essenszwang im Gruppenalltag (Art. 19 UN-KRK).",
+          "Jugendliche in einer Wohngruppe gestalten ihre Gruppenregeln und Freizeitbudgets demokratisch mit (Art. 12 UN-KRK)."
+        ],
+        correct: [0, 2, 3],
+        rationale: "Richtig! Der Ausschluss eines 13-Jährigen vom eigenen Hilfeplangespräch widerspricht § 36 SGB VIII und Art. 12 UN-KRK (Recht auf Gehör und Beteiligung in allen das Kind berührenden Angelegenheiten)."
+      },
+      {
+        id: "q8",
+        type: "single",
+        difficulty: "Mittel",
+        topic: "Paradigmenwechsel UN-BRK",
+        question: "Worin besteht der Kern des Paradigmenwechsels vom ‚medizinisch-fürsorglichen‘ zum ‚menschenrechtlichen Modell‘ von Behinderung in der UN-BRK?",
+        options: [
+          "Behinderung wird nicht mehr als individuelles Defizit verstanden, das ‚geheilt‘ oder verwahrt werden muss, sondern entsteht erst in der Wechselwirkung zwischen Beeinträchtigung und einstellungs- sowie umweltbedingten Barrieren.",
+          "Medizinische und pflegerische Unterstützung wird in der Eingliederungshilfe vollständig abgeschafft.",
+          "Menschen mit Behinderungen erhalten völlig neue Sonderrechte, die für andere Menschen nicht gelten.",
+          "Rechtliche Betreuer*innen sollen künftig alle Entscheidungen allein treffen, um Klient*innen zu entlasten."
+        ],
+        correct: [0],
+        rationale: "Genau! Die Präambel und Art. 1 UN-BRK definieren Behinderung als Wechselwirkung zwischen Beeinträchtigungen und gesellschaftlichen Barrieren. Ziel ist nicht Fürsorge von oben herab, sondern gleichberechtigte Teilhabe und unterstützte Entscheidungsfindung (Art. 12 UN-BRK)."
+      },
+      {
+        id: "q9",
+        type: "single",
+        difficulty: "Schwierig",
+        topic: "Internationale Menschenrechtslage",
+        question: "Was bezeichnet das völkerrechtliche ‚Non-Refoulement-Gebot‘ (Grundsatz der Nichtzurückweisung), das eng mit Art. 5 und Art. 14 AEMR verknüpft ist?",
+        options: [
+          "Das Recht jedes Staates, Schutzsuchende an der Grenze ohne Prüfung ihrer Gründe sofort abzuweisen.",
+          "Das strikte Verbot, Menschen in einen Staat abzuschieben oder zurückzuweisen, in dem ihnen Folter, unmenschliche Behandlung oder Verfolgung droht.",
+          "Die Pflicht von NGOs, ihre Finanzierung gegenüber Regierungen offenzulegen.",
+          "Das Verbot, Kinder unter 14 Jahren im Ausland zu adoptieren."
+        ],
+        correct: [1],
+        rationale: "Richtig! Das Non-Refoulement-Gebot (u. a. Art. 33 Genfer Flüchtlingskonvention, Art. 3 EMRK, Art. 5/14 AEMR) ist zwingendes Völkerrecht und verbietet pauschale Pushbacks ohne individuelle Schutzprüfung."
+      },
+      {
+        id: "q10",
+        type: "single",
+        difficulty: "Mittel",
+        topic: "Philosophie & Menschenwürde",
+        question: "Welche philosophische Formel Immanuel Kants bildet die bis heute maßgebliche Grundlage für das Verständnis der Menschenwürde in Art. 1 AEMR und Art. 1 Abs. 1 Grundgesetz?",
+        options: [
+          "Die Zweck-Mittel-Formel (Selbstzweckformel): Handle so, dass du die Menschheit in deiner wie in jeder anderen Person jederzeit zugleich als Zweck, niemals bloß als Mittel brauchst.",
+          "Das Prinzip des größten Glücks der größten Zahl (Utilitarismus), wonach die Rechte Einzelner dem Mehrheitsnutzen geopfert werden dürfen.",
+          "Der Leviathan-Grundsatz, wonach Bürger*innen alle Rechte bedingungslos an den Herrscher abtreten.",
+          "Das Recht des Stärkeren im Naturzustand."
+        ],
+        correct: [0],
+        rationale: "Richtig! Im Gegensatz zum Utilitarismus (der das Opfern Einzelner für das Wohl der Mehrheit rechtfertigen könnte) schützt Kants Selbstzweckformel die unantastbare Würde jedes einzelnen Menschen absolut."
+      }
+    ];
+
+    // 6 Practice Transfer Matrix Items
+    const MATRIX_ITEMS = [
+      {
+        id: "m1",
+        spec: "sp",
+        badge: "Sozialpädagogik • Kita",
+        vignette: "Eine Erzieherin liest während der Dienstpause laut aus dem vertraulichen Entwicklungsbericht und der Familienakte eines Kindes im offenen Personalraum vor, während Praktikant*innen und Reinigungskräfte anwesend sind.",
+        correctArticle: "Art. 12 AEMR (Privatsphäre & Ehre)",
+        correctPrinciple: "Art. 16 UN-KRK & Sozialdatenschutz (§ 61 ff. SGB VIII)"
+      },
+      {
+        id: "m2",
+        spec: "hep",
+        badge: "Heilerziehungspflege • WfbM / Arbeit",
+        vignette: "Ein junger Mann mit Autismus-Spektrum-Störung möchte aus der Werkstatt für behinderte Menschen (WfbM) auf den allgemeinen Arbeitsmarkt wechseln (Budget für Arbeit), wird aber von der Einrichtungsleitung mit dem Hinweis auf seine ‚Unentbehrlichkeit in der Montagegruppe‘ hingehalten.",
+        correctArticle: "Art. 23 AEMR (Freie Berufswahl & gerechte Arbeit)",
+        correctPrinciple: "Art. 27 UN-BRK & Inklusion auf dem Arbeitsmarkt (§ 61 SGB IX)"
+      },
+      {
+        id: "m3",
+        spec: "sp",
+        badge: "Sozialpädagogik • Jugendsozialarbeit",
+        vignette: "Einem 16-jährigen Jugendlichen aus einer geflüchteten Familie wird der Zugang zu einem berufsvorbereitenden Bildungsangebot verwehrt, weil seine Aufenthaltsgestattung noch nicht endgültig geklärt ist.",
+        correctArticle: "Art. 26 & 2 AEMR (Recht auf Bildung ohne Diskriminierung)",
+        correctPrinciple: "Art. 28 & 2 UN-KRK (Chancengleiche Bildung für alle Kinder)"
+      },
+      {
+        id: "m4",
+        spec: "hep",
+        badge: "Heilerziehungspflege • Wohnen",
+        vignette: "In einer Wohngruppe betreten Mitarbeitende regelmäßig ohne Anklopfen die Einzelzimmer der erwachsenen Bewohner*innen, um Wäsche einzuräumen oder nach dem Rechten zu sehen.",
+        correctArticle: "Art. 12 AEMR (Unverletzlichkeit der Wohnung/Privatsphäre)",
+        correctPrinciple: "Art. 22 UN-BRK & § 3 ThürWTG (Wahrung der Intimsphäre)"
+      },
+      {
+        id: "m5",
+        spec: "hep",
+        badge: "Heilerziehungspflege • Kommunikation",
+        vignette: "Eine nicht-sprechende Bewohnerin mit schwerer Mehrfachbehinderung erhält keinen Zugang zu einem elektronischen Talker (Unterstützte Kommunikation), sodass bei medizinischen Untersuchungen nur mit ihrer gesetzlichen Betreuerin über ihren Kopf hinweg gesprochen wird.",
+        correctArticle: "Art. 19 AEMR (Meinungs- & Informationsfreiheit)",
+        correctPrinciple: "Art. 21 & 12 UN-BRK (Barrierefreie Kommunikation & Partizipation)"
+      },
+      {
+        id: "m6",
+        spec: "sp",
+        badge: "Sozialpädagogik • Hilfen zur Erziehung",
+        vignette: "Eine 15-jährige Jugendliche in einer Wohngruppe möchte eine eigene Schülerzeitung bzw. einen kritischen Blog über Jugendrechte starten. Die Gruppenleitung verbietet ihr das Schreiben, da ‚kritische Texte dem Ruf des Trägers schaden könnten‘.",
+        correctArticle: "Art. 19 AEMR (Freie Meinungsäußerung)",
+        correctPrinciple: "Art. 13 UN-KRK & Tripelmandat (Widerstand gegen Trägeregoismus)"
+      }
+    ];
+
+    const MATRIX_ARTICLE_OPTIONS = [
+      "Art. 12 AEMR (Privatsphäre & Ehre)",
+      "Art. 12 AEMR (Unverletzlichkeit der Wohnung/Privatsphäre)",
+      "Art. 19 AEMR (Meinungs- & Informationsfreiheit)",
+      "Art. 19 AEMR (Freie Meinungsäußerung)",
+      "Art. 23 AEMR (Freie Berufswahl & gerechte Arbeit)",
+      "Art. 26 & 2 AEMR (Recht auf Bildung ohne Diskriminierung)"
+    ];
+
+    const MATRIX_PRINCIPLE_OPTIONS = [
+      "Art. 16 UN-KRK & Sozialdatenschutz (§ 61 ff. SGB VIII)",
+      "Art. 27 UN-BRK & Inklusion auf dem Arbeitsmarkt (§ 61 SGB IX)",
+      "Art. 28 & 2 UN-KRK (Chancengleiche Bildung für alle Kinder)",
+      "Art. 22 UN-BRK & § 3 ThürWTG (Wahrung der Intimsphäre)",
+      "Art. 21 & 12 UN-BRK (Barrierefreie Kommunikation & Partizipation)",
+      "Art. 13 UN-KRK & Tripelmandat (Widerstand gegen Trägeregoismus)"
+    ];
+
+    // 2 Multi-Stage Interactive Dilemma Scenarios (SP & HEP)
+    const DILEMMA_SCENARIOS = [
+      {
+        id: "dil-sp",
+        spec: "sp",
+        badge: "Szenario 1 • Sozialpädagogik (Jugendwohngruppe)",
+        badgeClass: "bg-sage-light text-sage",
+        title: "Social-Media-Konflikt & Cybermobbing in der Wohngruppe",
+        context: "Du arbeitest als Erzieher*in in einer Wohngruppe in Thüringen. Zwei Jugendliche (15 und 16 Jahre) berichten dir vertraulich, dass ein anderer Mitbewohner (16) heimlich peinliche Fotos von ihnen im Gemeinschaftsraum gemacht hat und diese nun in einer Klassen-Chatgruppe verbreitet. Du sollst das Handy sofort einziehen und seine Chats durchsuchen, fordert ein Kollege.",
+        steps: [
+          {
+            prompt: "Schritt 1: Wie reagierst du unmittelbar im Sinne der Menschenrechte (Art. 12 & 19 AEMR, Art. 16 & 19 UN-KRK)?",
+            options: [
+              {
+                label: "A) Ich nehme dem 16-Jährigen das Smartphone gegen seinen Willen weg, entsperre es und lösche die Fotos selbstständig.",
+                quality: "bad",
+                feedback: "Paternalistisch & rechtswidrig: Ohne akute Gefahr für Leib und Leben darfst du als Fachkraft kein Smartphone gewaltsam durchsuchen (Verletzung des Fernmeldegeheimnisses / Art. 12 AEMR & Art. 16 UN-KRK). Zudem lernt der Jugendliche dadurch keine Verantwortungsübernahme."
+              },
+              {
+                label: "B) Ich halte mich heraus, weil das private Chat-Angelegenheiten unter Jugendlichen sind.",
+                quality: "bad",
+                feedback: "Verletzung der Schutzpflicht (Art. 19 UN-KRK): Cybermobbing und die unbefugte Verbreitung von Bildern verletzen die Persönlichkeitsrechte der Betroffenen erheblich. Wegsehen verstößt gegen deinen Schutzauftrag."
+              },
+              {
+                label: "C) Ich schütze die Betroffenen, konfrontiere den 16-Jährigen im Einzelgespräch klar mit der Grenzverletzung (Recht am eigenen Bild) und fordere ihn auf, die Fotos in meinem Beisein selbst zu löschen.",
+                quality: "good",
+                feedback: "Professionell & menschenrechtsorientiert! Du wahrst sowohl die Schutzpflicht gegenüber den Betroffenen (Art. 19 UN-KRK) als auch die rechtsstaatliche Grenze (kein eigenmächtiges Durchsuchen), während du den Jugendlichen in die Verantwortung nimmst."
+              }
+            ]
+          },
+          {
+            prompt: "Schritt 2: Der 16-Jährige weigert sich zunächst und sagt: ‚Das ist mein Handy, ich habe Meinungsfreiheit!‘ Wie argumentierst du fachlich?",
+            options: [
+              {
+                label: "A) Ich erkläre ihm den Grundsatz der Schranken von Freiheitsrechten (Art. 29 AEMR): Seine Meinungsfreiheit endet dort, wo die Würde und das Recht am eigenen Bild anderer verletzt werden – und kündige bei Weigerung die Einbindung der Sorgeberechtigten/Polizei an.",
+                quality: "good",
+                feedback: "Hervorragend! Du nutzt Art. 29 AEMR (Pflichten gegenüber der Gemeinschaft und Achtung der Rechte anderer) als pädagogisches Lernfeld für Demokratie- und Medienbildung."
+              },
+              {
+                label: "B) Ich verhänge ein dreiwöchiges komplettes Internet- und Ausgehverbot für die gesamte Wohngruppe, um ein Exempel zu statuieren.",
+                quality: "bad",
+                feedback: "Unverhältnismäßige Kollektivstrafe: Kollektivstrafen widersprechen der individuellen Verantwortlichkeit und dem menschenrechtsbasierten pädagogischen Handeln."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "dil-hep",
+        spec: "hep",
+        badge: "Szenario 2 • Heilerziehungspflege (Besondere Wohnform)",
+        badgeClass: "bg-indigoProf-light text-indigoProf",
+        title: "Sturzrisiko vs. Bewegungsfreiheit im Nachtdienst",
+        context: "Frau S. (68), Bewohnerin mit schwerer geistiger Behinderung und beginnender Gangunsicherheit, steht nachts regelmäßig auf, um im Flur auf und ab zu gehen. Vor zwei Tagen ist sie dabei gestürzt und hat sich eine Prellung zugezogen. Eine Pflegefachkraft schlägt vor, nachts ein geschlossenes Bettgitter anzubringen und ihre Zimmertür abzuschließen.",
+        steps: [
+          {
+            prompt: "Schritt 1: Wie bewertest du den Vorschlag aus Sicht von Art. 3 & 9 AEMR, Art. 14 UN-BRK und dem Thüringer Wohn- und Teilhabegesetz (ThürWTG)?",
+            options: [
+              {
+                label: "A) Ich stimme sofort zu, da die Vermeidung weiterer Stürze (Fürsorgepflicht) immer Vorrang vor dem Bewegungsdrang hat.",
+                quality: "bad",
+                feedback: "Gefährlicher Irrtum! Ein Bettgitter gegen den Willen und das Abschließen der Tür sind massive freiheitsentziehende Maßnahmen (FeM). Sie erhöhen oft sogar die Verletzungsgefahr (Überklettern des Gitters) und sind ohne richterlichen Beschluss rechtswidrig."
+              },
+              {
+                label: "B) Ich lehne pauschale Fixierung/Einschluss ab und initiiere eine interdisziplinäre Fallbesprechung mit dem Ziel, mildere, freiheitswahrende Alternativen (z. B. Niederflurbett, Sensormatte, barrierefreie Nachtbeleuchtung, Rutschsocken) zu prüfen.",
+                quality: "good",
+                feedback: "Genau richtig! Nach Art. 14 UN-BRK und dem Verhältnismäßigkeitsprinzip haben mildere, nicht-freiheitsentziehende Maßnahmen immer Vorrang (Stichwort: ‚Werdenfelser Weg‘ zur Vermeidung von Fixierungen)."
+              },
+              {
+                label: "C) Ich schließe die Tür nicht ab, binde aber ein Laken um ihre Hüfte, damit sie im Bett bleibt – das gilt rechtlich nicht als Bettgitter.",
+                quality: "bad",
+                feedback: "Rechtswidrige Umgehung! Jede mechanische Behinderung der Fortbewegungsfreiheit gegen den natürlichen Willen ist eine freiheitsentziehende Maßnahme (§ 1831 BGB) und zudem lebensgefährlich."
+              }
+            ]
+          },
+          {
+            prompt: "Schritt 2: Auch mit Niederflurbett und Nachtlicht steht Frau S. auf, wirkt aber ruhiger. Wie dokumentierst und sicherst du die menschenrechtsorientierte Lösung im Team?",
+            options: [
+              {
+                label: "A) Ich halte die Prüfung milderer Mittel im Teilhabe-/Förderplan fest, beziehe Frau S. (in verständlicher Sprache) sowie ihre rechtliche Betreuerin ein und reflektiere das Schutzkonzept im Team.",
+                quality: "good",
+                feedback: "Exzellent! Transparente Dokumentation, Einbezug der Bewohnerin (Art. 12 UN-BRK) und Teamreflexion (3. Mandat) sichern nachhaltig die Menschenwürde in der Einrichtung."
+              },
+              {
+                label: "B) Ich dokumentiere nichts, damit bei einem eventuellen neuen Sturz niemand im Team belangt werden kann.",
+                quality: "bad",
+                feedback: "Fachlich falsch: Gerade eine sorgfältige Dokumentation der Risikoabwägung und der getroffenen milderen Schutzmaßnahmen entlastet Fachkräfte rechtlich und beweist professionelles Handeln."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // 2 Exam-Level Free-Text Case Studies (Übung D)
+    const CASE_STUDIES = [
+      {
+        id: "cs-sp",
+        spec: "sp",
+        badge: "Prüfungsfall 1 • Fachrichtung Sozialpädagogik",
+        badgeClass: "bg-sage-light text-sage",
+        title: "Ausschluss von der Klassenfahrt & Teilhabe in der Jugendhilfe",
+        caseText: "Der 12-jährige Lukas lebt in einer alleinerziehenden Familie, die Bürgergeld bezieht, und besucht eine Thüringer Regelschule sowie nachmittags den offenen Jugendtreff / Hort. Für die 5-tägige Klassenfahrt fallen 240 € an. Obwohl Leistungen aus dem Bildungs- und Teilhabepaket (BuT) beantragt sind, verzögert sich die Bewilligung. Die Klassenlehrerin teilt Lukas vor der gesamten Klasse mit, er könne ‚mangels Zahlungseingang‘ nicht mitfahren und müsse stattdessen in einer Parallelklasse am Unterricht teilnehmen. Lukas zieht sich daraufhin beschämt zurück und kommt nicht mehr in den Jugendtreff.",
+        tasks: [
+          "1. Analysiere den Fall anhand konkreter Artikel der AEMR und der UN-Kinderrechtskonvention (UN-KRK).",
+          "2. Erläutere das ethische und sozialpädagogische Spannungsfeld mithilfe des Tripelmandats (Staub-Bernasconi).",
+          "3. Entwickle drei konkrete professionelle Handlungsschritte für deine sozialpädagogische Praxis (gegenüber Lukas, der Mutter und der Schule)."
+        ],
+        modelAnswer: [
+          "1. Menschenrechtliche Analyse: Betroffen sind Art. 1 AEMR (Würde – öffentliche Bloßstellung vor der Klasse), Art. 2 AEMR (Diskriminierungsverbot aufgrund sozialer Herkunft/Vermögensstatus), Art. 25 AEMR (angemessener Lebensstandard) sowie Art. 26 AEMR & Art. 28/29/31 UN-KRK (Recht auf diskriminierungsfreie Bildung, Teilhabe am kulturellen und sozialen Leben der Gemeinschaft sowie Partizipation nach Art. 12 UN-KRK).",
+          "2. Tripelmandat: Das 2. Mandat (verwaltungstechnische Zahlungsfristen der Schule) dominiert hier zulasten des 1. Mandats (Teilhabe- und Zugehörigkeitsbedürfnis von Lukas). Das 3. Mandat (Menschenrechte & Fachwissenschaft) verpflichtet die sozialpädagogische Fachkraft, der sozialen Ausgrenzung durch Armut aktiv entgegenzutreten.",
+          "3. Handlungsstrategie: (a) Vertrauensvolles, entlastendes Gespräch mit Lukas (Scham abbauen, Zugehörigkeit sichern); (b) Unterstützung der Mutter bei der Beschleunigung des BuT-Antrags beim Jobcenter/Sozialamt sowie Erschließung eines schulischen Fördervereins/Notfallfonds zur Vorfinanzierung; (c) Kooperatives, aber klares Fachgespräch mit der Klassenlehrerin/Schulsozialarbeit über diskriminierungssensible Kommunikation und gemeinsame Teilhabesicherung."
+        ]
+      },
+      {
+        id: "cs-hep",
+        spec: "hep",
+        badge: "Prüfungsfall 2 • Fachrichtung Heilerziehungspflege",
+        badgeClass: "bg-indigoProf-light text-indigoProf",
+        title: "Selbstbestimmte Freizeitgestaltung vs. Dienstplanlogik in der Wohngruppe",
+        caseText: "Frau T. (34) hat eine körperliche und leichte geistige Behinderung, nutzt einen Elektrorollstuhl und wohnt in einer besonderen Wohnform in Thüringen. Sie ist großer Fan einer lokalen Theatergruppe und möchte einmal im Monat eine Abendvorstellung besuchen, die erst um 22:30 Uhr endet. Die Schichtleitung der Wohngruppe lehnt eine Assistenz für die Rückkehr und den Abendtransfer ins Bett ab, mit der Begründung: ‚Der Spätdienst endet um 21:30 Uhr, und die Nachtbereitschaft darf aus organisatorischen Gründen nicht geweckt werden. Frau T. muss an diesen Tagen eben um 21:00 Uhr zurück sein.‘",
+        tasks: [
+          "1. Benenne die verletzten Artikel der AEMR sowie die einschlägigen Normen der UN-Behindertenrechtskonvention (UN-BRK) und des deutschen/Thüringer Teilhaberechts.",
+          "2. Analysiere den Strukturkonflikt zwischen institutionellen Abläufen und menschenrechtlicher Personenzentrierung.",
+          "3. Entwirf konkrete fachliche Lösungsansätze, wie Frau T. ihr Recht auf kulturelle Teilhabe und Selbstbestimmung verwirklichen kann."
+        ],
+        modelAnswer: [
+          "1. Menschenrechtliche & rechtliche Analyse: Betroffen sind Art. 1 & 3 AEMR (Würde & persönliche Freiheit), Art. 13 AEMR (Bewegungsfreiheit), Art. 27 AEMR (Teilhabe am kulturellen Leben) sowie insbesondere Art. 19 UN-BRK (Selbstbestimmte Lebensführung und Einbeziehung in die Gemeinschaft), Art. 30 UN-BRK (Teilhabe am kulturellen Leben und Freizeit) und Art. 9 UN-BRK (Barrierefreiheit). Auf nationaler/Landesebene greifen das BTHG (SGB IX – personenzentrierte Leistungen) und das ThürWTG (Förderung der Selbstbestimmung).",
+          "2. Strukturkonflikt: Hier liegt eine klassische ‚Institutionalisierung im Alltag‘ vor: Nicht die Assistenz richtet sich nach dem Lebensentwurf der Bewohnerin, sondern die Bewohnerin wird einem starren Dienstplan untergeordnet (Vorrang des 2. Mandats vor dem 1. und 3. Mandat).",
+          "3. Professionelle Lösungsansätze: (a) Prüfung flexibler Dienstplanmodelle / Gleitzeit für den einmal monatlichen Kulturabend im Team; (b) Erschließung ergänzender Assistenzleistungen über das Persönliche Budget (§ 29 SGB IX / § 78 SGB IX) für Freizeitassistenz; (c) Einbezug von ehrenamtlichen Kulturpat*innen oder barrierefreiem Fahrdienst in Kombination mit Rufbereitschaft; (d) Gemeinsame Vorbereitung der Antragstellung im Teilhabeplanverfahren mit Frau T. (Unterstützte Entscheidungsfindung nach Art. 12 UN-BRK)."
+        ]
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. APPLICATION STATE & LOCAL STORAGE PERSISTENCE
+    // -------------------------------------------------------------------------
+
+    const STORAGE_KEY = 'bfs_thueringen_menschenrechte_v1';
+
+    let appState = {
+      filter: 'all', // 'all' | 'sp' | 'hep'
+      selectedEpoch: 0,
+      selectedDimension: 'dim1',
+      selectedMandate: 2,
+      selectedGlobalIssue: 0,
+      activeWorkshopTab: 'quiz',
+      quizAnswers: {}, // { q1: [0], q3: [0,2,3] }
+      quizChecked: {}, // { q1: true }
+      matrixAnswers: {}, // { m1: { art: '...', prin: '...' } }
+      matrixChecked: false,
+      dilemmaProgress: {
+        'dil-sp': { step0: null, step1: null },
+        'dil-hep': { step0: null, step1: null }
+      },
+      caseStudyTexts: {
+        'cs-sp': '',
+        'cs-hep': ''
+      },
+      caseStudySelfChecked: {
+        'cs-sp': false,
+        'cs-hep': false
+      }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Konnte gespeicherten Lernstand nicht laden:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Konnte Lernstand nicht speichern:', e);
+      }
+      updateProgressUI();
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. UI NOTIFICATIONS & MODAL HELPERS (NO alert() OR confirm())
+    // -------------------------------------------------------------------------
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-ink text-white border-slate-700',
+        success: 'bg-sage text-white border-sage-dark',
+        warn: 'bg-terracotta text-white border-terracotta-dark'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function resetAllProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = {
+        filter: 'all',
+        selectedEpoch: 0,
+        selectedDimension: 'dim1',
+        selectedMandate: 2,
+        selectedGlobalIssue: 0,
+        activeWorkshopTab: appState.activeWorkshopTab,
+        quizAnswers: {},
+        quizChecked: {},
+        matrixAnswers: {},
+        matrixChecked: false,
+        dilemmaProgress: {
+          'dil-sp': { step0: null, step1: null },
+          'dil-hep': { step0: null, step1: null }
+        },
+        caseStudyTexts: {
+          'cs-sp': '',
+          'cs-hep': ''
+        },
+        caseStudySelfChecked: {
+          'cs-sp': false,
+          'cs-hep': false
+        }
+      };
+      closeResetModal();
+      renderAll();
+      showToast('Lernstand wurde vollständig zurückgesetzt.', 'info');
+    }
+
+    function printPortfolio() {
+      // Ensure case studies are visible when printing
+      const csPanel = document.getElementById('ws-panel-casestudy');
+      const wasHidden = csPanel.classList.contains('hidden');
+      if (wasHidden) {
+        csPanel.classList.remove('hidden');
+      }
+      window.print();
+      if (wasHidden && appState.activeWorkshopTab !== 'casestudy') {
+        csPanel.classList.add('hidden');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. SPECIALIZATION FILTER & PROGRESS CALCULATION
+    // -------------------------------------------------------------------------
+
+    function setSpecializationFilter(filter) {
+      appState.filter = filter;
+      saveState();
+
+      // Update button styling
+      document.querySelectorAll('.spec-btn').forEach(btn => {
+        const isTarget = btn.dataset.filter === filter;
+        btn.classList.remove('bg-white', 'shadow-2xs', 'text-ink', 'text-sage', 'text-indigoProf');
+        if (isTarget) {
+          btn.classList.add('bg-white', 'shadow-2xs');
+          if (filter === 'sp') btn.classList.add('text-sage');
+          else if (filter === 'hep') btn.classList.add('text-indigoProf');
+          else btn.classList.add('text-ink');
+        } else {
+          if (btn.dataset.filter === 'sp') btn.classList.add('text-sage');
+          else if (btn.dataset.filter === 'hep') btn.classList.add('text-indigoProf');
+          else btn.classList.add('text-inkMuted');
+        }
+      });
+
+      // Highlight matching cards in Module 3
+      document.querySelectorAll('.spec-card').forEach(card => {
+        const spec = card.dataset.spec;
+        if (filter === 'all' || spec === filter) {
+          card.classList.remove('opacity-45', 'scale-[0.99]');
+          card.classList.add('opacity-100');
+        } else {
+          card.classList.add('opacity-45', 'scale-[0.99]');
+          card.classList.remove('opacity-100');
+        }
+      });
+
+      renderVignettes();
+      renderMatrix();
+      renderDilemmas();
+      renderCaseStudies();
+
+      const labelMap = {
+        all: 'Alle Inhalte (Sozialpädagogik & Heilerziehungspflege)',
+        sp: 'Fokus: Sozialpädagogik (UN-KRK, SGB VIII, Kita & Jugendhilfe)',
+        hep: 'Fokus: Heilerziehungspflege (UN-BRK, BTHG, ThürWTG)'
+      };
+      showToast(labelMap[filter], 'info');
+    }
+
+    function updateProgressUI() {
+      // Calculate scores across 4 workshop parts
+      let quizCorrectCount = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        if (appState.quizChecked[q.id] && isQuizQuestionCorrect(q)) {
+          quizCorrectCount++;
+        }
+      });
+
+      let matrixCorrectCount = 0;
+      if (appState.matrixChecked) {
+        MATRIX_ITEMS.forEach(item => {
+          const ans = appState.matrixAnswers[item.id] || {};
+          if (ans.art === item.correctArticle && ans.prin === item.correctPrinciple) {
+            matrixCorrectCount++;
+          }
+        });
+      }
+
+      let dilemmaDoneCount = 0;
+      DILEMMA_SCENARIOS.forEach(sc => {
+        const prog = appState.dilemmaProgress[sc.id] || {};
+        if (prog.step0 !== null && prog.step1 !== null) {
+          dilemmaDoneCount++;
+        }
+      });
+
+      let caseStudyDoneCount = 0;
+      CASE_STUDIES.forEach(cs => {
+        const textLen = (appState.caseStudyTexts[cs.id] || '').trim().length;
+        if (textLen >= 40 || appState.caseStudySelfChecked[cs.id]) {
+          caseStudyDoneCount++;
+        }
+      });
+
+      // Update badges
+      document.getElementById('badge-quiz').textContent = `${quizCorrectCount}/${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quiz-score-display').textContent = `${quizCorrectCount} / ${QUIZ_QUESTIONS.length} Punkte`;
+      document.getElementById('badge-matrix').textContent = `${matrixCorrectCount}/${MATRIX_ITEMS.length}`;
+      document.getElementById('badge-dilemma').textContent = `${dilemmaDoneCount}/${DILEMMA_SCENARIOS.length} Fälle`;
+      document.getElementById('badge-casestudy').textContent = caseStudyDoneCount > 0 ? `${caseStudyDoneCount}/2 bearb.` : 'Prüfung';
+
+      // Overall percentage
+      const quizWeight = (quizCorrectCount / QUIZ_QUESTIONS.length) * 35;
+      const matrixWeight = (matrixCorrectCount / MATRIX_ITEMS.length) * 25;
+      const dilemmaWeight = (dilemmaDoneCount / DILEMMA_SCENARIOS.length) * 20;
+      const csWeight = Math.min(1, caseStudyDoneCount) * 20; // Completing at least 1 exam case gives full 20%
+      const totalPercent = Math.round(quizWeight + matrixWeight + dilemmaWeight + csWeight);
+
+      let completedModules = 0;
+      if (Object.keys(appState.quizChecked).length >= 5) completedModules++;
+      if (appState.matrixChecked) completedModules++;
+      if (dilemmaDoneCount >= 1) completedModules++;
+      if (caseStudyDoneCount >= 1) completedModules++;
+
+      document.getElementById('progress-percent').textContent = `${totalPercent}%`;
+      document.getElementById('progress-bar').style.width = `${totalPercent}%`;
+      document.getElementById('progress-detail').textContent = `${completedModules}/4 Übungen`;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. MODULE 1–4 INTERACTIVE RENDERERS
+    // -------------------------------------------------------------------------
+
+    function selectEpoch(index) {
+      appState.selectedEpoch = index;
+      const data = EPOCH_DATA[index];
+
+      document.querySelectorAll('.epoch-tab').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'epoch-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-terracotta text-white transition shadow-2xs';
+        } else {
+          btn.className = 'epoch-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-paperAlt text-inkMuted hover:text-ink transition';
+        }
+      });
+
+      const panel = document.getElementById('epoch-detail-panel');
+      panel.innerHTML = `
+        <div class="lg:col-span-5 space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${data.badgeColor}">${data.era}</span>
+          <h4 class="text-lg sm:text-xl font-bold text-ink">${data.title}</h4>
+          <p class="text-sm font-medium text-ink bg-white p-3.5 rounded-xl border border-slate-200/80 leading-relaxed">
+            „${data.coreThesis}“
+          </p>
+        </div>
+        <div class="lg:col-span-7 space-y-3">
+          <ul class="space-y-2 text-xs sm:text-sm text-ink leading-relaxed">
+            ${data.details.map(d => `
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-terracotta mt-2 shrink-0"></span>
+                <span>${d}</span>
+              </li>
+            `).join('')}
+          </ul>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-950">
+            <strong>Denkanstoß für den Unterricht:</strong> ${data.reflectionQuestion}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectDimension(dimKey) {
+      appState.selectedDimension = dimKey;
+      const d = DIMENSION_DATA[dimKey];
+
+      const keyMap = ['dim1', 'dim2', 'dim3'];
+      const activeColors = {
+        dim1: 'bg-terracotta text-white',
+        dim2: 'bg-sage text-white',
+        dim3: 'bg-indigoProf text-white'
+      };
+
+      document.querySelectorAll('.dim-btn').forEach((btn, idx) => {
+        const k = keyMap[idx];
+        if (k === dimKey) {
+          btn.className = `dim-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${activeColors[k]}`;
+        } else {
+          btn.className = 'dim-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-slate-200 transition';
+        }
+      });
+
+      document.getElementById('dimension-detail-box').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${d.badgeClass}">${d.badge}</span>
+          <span class="text-xs font-semibold text-inkMuted">${d.articles}</span>
+        </div>
+        <h4 class="text-lg font-bold text-ink">${d.title}</h4>
+        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">${d.explanation}</p>
+        <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-xs text-ink leading-relaxed">
+          <strong>Völkerrechtliche Pflicht:</strong> ${d.triadFocus}
+        </div>
+        <div class="p-3.5 rounded-xl bg-terracotta-light/60 border border-terracotta/20 text-xs text-ink leading-relaxed">
+          <strong>Transfer SP &amp; HEP:</strong> ${d.practiceLink}
+        </div>
+      `;
+    }
+
+    function selectMandate(idx) {
+      appState.selectedMandate = idx;
+      const m = MANDATE_DATA[idx];
+      const order = [2, 0, 1];
+      const colors = ['bg-terracotta text-white', 'bg-sage text-white', 'bg-indigoProf text-white'];
+
+      document.querySelectorAll('.mandate-btn').forEach((btn, i) => {
+        const targetIdx = order[i];
+        if (targetIdx === idx) {
+          btn.className = `mandate-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${colors[i]}`;
+        } else {
+          btn.className = 'mandate-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-ink border border-slate-200 transition';
+        }
+      });
+
+      document.getElementById('mandate-detail-card').innerHTML = `
+        <span class="text-xs font-bold uppercase tracking-wider ${m.color}">${m.badge}</span>
+        <h4 class="text-base font-bold text-ink">${m.title}</h4>
+        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">${m.text}</p>
+      `;
+    }
+
+    function renderVignettes() {
+      const container = document.getElementById('vignettes-container');
+      const filtered = VIGNETTES_DATA.filter(v => appState.filter === 'all' || v.spec === appState.filter);
+
+      container.innerHTML = filtered.map(v => `
+        <details class="group rounded-2xl bg-paper border border-slate-200/90 p-5 open:bg-white open:shadow-soft transition">
+          <summary class="list-none cursor-pointer flex items-start justify-between gap-3">
+            <div class="space-y-1.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold ${v.badgeClass}">${v.specLabel}</span>
+              <h4 class="text-base font-bold text-ink group-hover:text-terracotta transition">${v.title}</h4>
+              <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">${v.scenario}</p>
+            </div>
+            <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 text-ink group-open:rotate-180 transition-transform">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-200 space-y-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-paperAlt font-medium text-ink">
+              <strong>Rechtsgrundlagen:</strong> ${v.articles}
+            </div>
+            <p class="text-inkMuted leading-relaxed">
+              <strong class="text-ink">Menschenrechtliche Einordnung:</strong> ${v.analysis}
+            </p>
+          </div>
+        </details>
+      `).join('');
+    }
+
+    function selectGlobalIssue(index) {
+      appState.selectedGlobalIssue = index;
+      const issue = GLOBAL_ISSUES_DATA[index];
+
+      // Render pills
+      const pillsContainer = document.getElementById('global-issue-pills');
+      pillsContainer.innerHTML = GLOBAL_ISSUES_DATA.map((item, idx) => {
+        const active = idx === index;
+        return `
+          <button type="button" onclick="selectGlobalIssue(${idx})"
+            class="px-2.5 py-1.5 rounded-lg text-left text-xs font-semibold transition flex items-center gap-2 ${active ? 'bg-white text-ink shadow-xs' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+            <span class="w-4 h-4 rounded-full text-[10px] font-bold text-white flex items-center justify-center shrink-0" style="background-color:${item.color}">${item.number}</span>
+            <span class="truncate">${item.shortTitle}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Render detail card
+      document.getElementById('global-issue-detail').innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-bold text-white" style="background-color:${issue.color}">
+            Brennpunkt #${issue.number}
+          </span>
+          <span class="text-xs font-medium text-inkMuted">${issue.region}</span>
+        </div>
+        <h4 class="text-lg font-bold text-ink leading-snug">${issue.title}</h4>
+        <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-ink">
+          Betroffene Normen: ${issue.articles}
+        </div>
+        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">${issue.summary}</p>
+        <div class="p-3.5 rounded-xl bg-terracotta-light/70 border border-terracotta/20 text-xs text-ink leading-relaxed">
+          <strong>Bezug zu Sozialpädagogik &amp; HEP:</strong> ${issue.relevance}
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. MODULE 5: INTERACTIVE EXERCISE WORKSHOP RENDERERS & LOGIC
+    // -------------------------------------------------------------------------
+
+    function switchWorkshopTab(tabKey) {
+      appState.activeWorkshopTab = tabKey;
+
+      const colors = {
+        quiz: 'border-terracotta',
+        matrix: 'border-sage',
+        dilemma: 'border-indigoProf',
+        casestudy: 'border-amber-600'
+      };
+
+      ['quiz', 'matrix', 'dilemma', 'casestudy'].forEach(key => {
+        const btn = document.getElementById(`tab-btn-${key}`);
+        const panel = document.getElementById(`ws-panel-${key}`);
+        if (key === tabKey) {
+          btn.className = `ws-tab p-4 rounded-2xl text-left border-2 ${colors[key]} bg-white shadow-soft transition`;
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'ws-tab p-4 rounded-2xl text-left border border-slate-200 bg-white hover:border-slate-300 transition';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    // --- ÜBUNG A: QUIZ ---
+    function isQuizQuestionCorrect(q) {
+      const userAns = (appState.quizAnswers[q.id] || []).slice().sort((a, b) => a - b);
+      const corrAns = q.correct.slice().sort((a, b) => a - b);
+      if (userAns.length !== corrAns.length) return false;
+      return userAns.every((val, idx) => val === corrAns[idx]);
+    }
+
+    function toggleQuizOption(qId, optIdx, type) {
+      if (appState.quizChecked[qId]) return; // Locked after checking
+      let current = appState.quizAnswers[qId] || [];
+      if (type === 'single') {
+        appState.quizAnswers[qId] = [optIdx];
+      } else {
+        if (current.includes(optIdx)) {
+          appState.quizAnswers[qId] = current.filter(i => i !== optIdx);
+        } else {
+          appState.quizAnswers[qId] = [...current, optIdx];
+        }
+      }
+      saveState();
+      renderQuiz();
+    }
+
+    function checkQuizQuestion(qId) {
+      const selected = appState.quizAnswers[qId] || [];
+      if (selected.length === 0) {
+        showToast('Bitte wähle zuerst mindestens eine Antwortoption aus.', 'warn');
+        return;
+      }
+      appState.quizChecked[qId] = true;
+      saveState();
+      renderQuiz();
+    }
+
+    function retryQuizQuestion(qId) {
+      delete appState.quizChecked[qId];
+      appState.quizAnswers[qId] = [];
+      saveState();
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ_QUESTIONS.map((q, index) => {
+        const selected = appState.quizAnswers[q.id] || [];
+        const checked = !!appState.quizChecked[q.id];
+        const correct = checked && isQuizQuestionCorrect(q);
+
+        return `
+          <div class="p-5 sm:p-6 rounded-2xl bg-paper border ${checked ? (correct ? 'border-sage' : 'border-terracotta') : 'border-slate-200/90'} space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-ink text-white">Aufgabe ${index + 1}/10</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-white border border-slate-200 text-inkMuted">${q.topic}</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold ${q.difficulty === 'Schwierig' ? 'bg-terracotta-light text-terracotta' : 'bg-amber-100 text-amber-800'}">${q.difficulty}</span>
+              </div>
+              <span class="text-xs font-semibold text-inkMuted">${q.type === 'multi' ? 'Mehrfachauswahl' : 'Einfachauswahl'}</span>
+            </div>
+
+            <p class="text-sm sm:text-base font-bold text-ink leading-snug">${q.question}</p>
+
+            <div class="space-y-2.5">
+              ${q.options.map((opt, optIdx) => {
+                const isSelected = selected.includes(optIdx);
+                const isRightOpt = q.correct.includes(optIdx);
+                let optStyle = 'bg-white border-slate-200 hover:border-slate-300 text-ink';
+                if (!checked && isSelected) {
+                  optStyle = 'bg-terracotta-light/60 border-terracotta text-ink font-medium';
+                } else if (checked) {
+                  if (isRightOpt) {
+                    optStyle = 'bg-sage-light border-sage text-sage-dark font-semibold';
+                  } else if (isSelected && !isRightOpt) {
+                    optStyle = 'bg-terracotta-light border-terracotta text-terracotta-dark line-through';
+                  } else {
+                    optStyle = 'bg-white/60 border-slate-200 text-slate-400';
+                  }
+                }
+
+                return `
+                  <button type="button" onclick="toggleQuizOption('${q.id}', ${optIdx}, '${q.type}')"
+                    class="w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-3 ${optStyle}">
+                    <span class="w-5 h-5 ${q.type === 'multi' ? 'rounded-md' : 'rounded-full'} border flex items-center justify-center shrink-0 mt-0.5 ${isSelected ? 'bg-terracotta border-terracotta text-white' : 'border-slate-300 bg-white'}">
+                      ${isSelected ? '✓' : ''}
+                    </span>
+                    <span class="leading-relaxed">${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              ${!checked ? `
+                <button type="button" onclick="checkQuizQuestion('${q.id}')" class="px-4 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-slate-800 transition">
+                  Antwort prüfen
+                </button>
+              ` : `
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold ${correct ? 'text-sage' : 'text-terracotta'}">
+                    ${correct ? '✓ Richtig gelöst (+1 Punkt)' : '✕ Nicht vollständig richtig'}
+                  </span>
+                  ${!correct ? `
+                    <button type="button" onclick="retryQuizQuestion('${q.id}')" class="text-xs font-semibold underline text-inkMuted hover:text-ink">
+                      Erneut versuchen
+                    </button>
+                  ` : ''}
+                </div>
+              `}
+            </div>
+
+            ${checked ? `
+              <div class="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-ink leading-relaxed">
+                <strong>Fachliche Begründung:</strong> ${q.rationale}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- ÜBUNG B: PRAXISTRANSFER-MATRIX ---
+    function updateMatrixAnswer(itemId, field, value) {
+      if (!appState.matrixAnswers[itemId]) {
+        appState.matrixAnswers[itemId] = {};
+      }
+      appState.matrixAnswers[itemId][field] = value;
+      appState.matrixChecked = false;
+      saveState();
+    }
+
+    function checkMatrix() {
+      appState.matrixChecked = true;
+      saveState();
+      renderMatrix();
+
+      let score = 0;
+      MATRIX_ITEMS.forEach(item => {
+        const ans = appState.matrixAnswers[item.id] || {};
+        if (ans.art === item.correctArticle && ans.prin === item.correctPrinciple) {
+          score++;
+        }
+      });
+
+      const fb = document.getElementById('matrix-feedback');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `
+        <p class="font-bold text-ink">Auswertung Praxistransfer-Matrix: ${score} von ${MATRIX_ITEMS.length} Fallvignetten vollständig richtig zugeordnet.</p>
+        <p class="text-xs text-inkMuted mt-1">Grün markierte Felder stimmen exakt überein. Bei rot markierten Feldern findest du darunter direkt die fachlich korrekte Zuordnung.</p>
+      `;
+      showToast(`Matrix geprüft: ${score}/${MATRIX_ITEMS.length} vollständig korrekt.`, score === MATRIX_ITEMS.length ? 'success' : 'info');
+    }
+
+    function renderMatrix() {
+      const container = document.getElementById('matrix-container');
+      const items = MATRIX_ITEMS.filter(item => appState.filter === 'all' || item.spec === appState.filter);
+
+      container.innerHTML = items.map((item, idx) => {
+        const ans = appState.matrixAnswers[item.id] || { art: '', prin: '' };
+        const checked = appState.matrixChecked;
+        const artOk = ans.art === item.correctArticle;
+        const prinOk = ans.prin === item.correctPrinciple;
+
+        return `
+          <div class="p-5 rounded-2xl bg-paper border border-slate-200/90 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${item.spec === 'sp' ? 'bg-sage-light text-sage' : 'bg-indigoProf-light text-indigoProf'}">
+                Fall ${idx + 1} • ${item.badge}
+              </span>
+              ${checked ? `
+                <span class="text-xs font-bold ${artOk && prinOk ? 'text-sage' : 'text-terracotta'}">
+                  ${artOk && prinOk ? '✓ Vollständig korrekt' : 'Bitte Zuordnung prüfen'}
+                </span>
+              ` : ''}
+            </div>
+
+            <p class="text-xs sm:text-sm text-ink leading-relaxed font-medium">${item.vignette}</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-inkMuted mb-1">1. Primärer AEMR-Artikel</label>
+                <select onchange="updateMatrixAnswer('${item.id}', 'art', this.value)"
+                  class="w-full p-2.5 rounded-xl border text-xs bg-white ${checked ? (artOk ? 'border-sage bg-sage-light/30' : 'border-terracotta bg-terracotta-light/30') : 'border-slate-300'}">
+                  <option value="">-- Bitte AEMR-Artikel wählen --</option>
+                  ${MATRIX_ARTICLE_OPTIONS.map(opt => `
+                    <option value="${opt}" ${ans.art === opt ? 'selected' : ''}>${opt}</option>
+                  `).join('')}
+                </select>
+                ${checked && !artOk ? `<p class="text-[11px] text-terracotta-dark font-semibold mt-1">Korrekt: ${item.correctArticle}</p>` : ''}
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-inkMuted mb-1">2. Spezialkonvention / Fachprinzip</label>
+                <select onchange="updateMatrixAnswer('${item.id}', 'prin', this.value)"
+                  class="w-full p-2.5 rounded-xl border text-xs bg-white ${checked ? (prinOk ? 'border-sage bg-sage-light/30' : 'border-terracotta bg-terracotta-light/30') : 'border-slate-300'}">
+                  <option value="">-- Bitte Spezialkonvention / Prinzip wählen --</option>
+                  ${MATRIX_PRINCIPLE_OPTIONS.map(opt => `
+                    <option value="${opt}" ${ans.prin === opt ? 'selected' : ''}>${opt}</option>
+                  `).join('')}
+                </select>
+                ${checked && !prinOk ? `<p class="text-[11px] text-terracotta-dark font-semibold mt-1">Korrekt: ${item.correctPrinciple}</p>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- ÜBUNG C: DILEMMA-SIMULATION ---
+    function selectDilemmaOption(scenarioId, stepIdx, optIdx) {
+      if (!appState.dilemmaProgress[scenarioId]) {
+        appState.dilemmaProgress[scenarioId] = { step0: null, step1: null };
+      }
+      appState.dilemmaProgress[scenarioId][`step${stepIdx}`] = optIdx;
+      saveState();
+      renderDilemmas();
+    }
+
+    function resetDilemma(scenarioId) {
+      appState.dilemmaProgress[scenarioId] = { step0: null, step1: null };
+      saveState();
+      renderDilemmas();
+    }
+
+    function renderDilemmas() {
+      const container = document.getElementById('dilemma-container');
+      const scenarios = DILEMMA_SCENARIOS.filter(sc => appState.filter === 'all' || sc.spec === appState.filter);
+
+      container.innerHTML = scenarios.map(sc => {
+        const prog = appState.dilemmaProgress[sc.id] || { step0: null, step1: null };
+        const step0Opt = prog.step0 !== null ? sc.steps[0].options[prog.step0] : null;
+        const step1Opt = prog.step1 !== null ? sc.steps[1].options[prog.step1] : null;
+
+        return `
+          <div class="rounded-2xl bg-paper border border-slate-200/90 p-5 sm:p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-md text-xs font-bold ${sc.badgeClass}">${sc.badge}</span>
+                ${(prog.step0 !== null || prog.step1 !== null) ? `
+                  <button type="button" onclick="resetDilemma('${sc.id}')" class="text-xs font-semibold text-inkMuted hover:text-ink underline">Neu starten</button>
+                ` : ''}
+              </div>
+              <h4 class="text-lg font-bold text-ink">${sc.title}</h4>
+              <p class="text-xs sm:text-sm text-inkMuted leading-relaxed bg-white p-4 rounded-xl border border-slate-200/80">${sc.context}</p>
+
+              <!-- Step 1 -->
+              <div class="space-y-2 pt-2">
+                <p class="text-xs font-bold text-ink">${sc.steps[0].prompt}</p>
+                <div class="space-y-2">
+                  ${sc.steps[0].options.map((opt, idx) => {
+                    const chosen = prog.step0 === idx;
+                    let cls = 'bg-white border-slate-200 hover:border-slate-300 text-ink';
+                    if (chosen) {
+                      cls = opt.quality === 'good'
+                        ? 'bg-sage-light border-sage text-sage-dark font-semibold'
+                        : 'bg-terracotta-light border-terracotta text-terracotta-dark font-semibold';
+                    }
+                    return `
+                      <button type="button" onclick="selectDilemmaOption('${sc.id}', 0, ${idx})"
+                        class="w-full text-left p-3 rounded-xl border text-xs leading-relaxed transition ${cls}">
+                        ${opt.label}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                ${step0Opt ? `
+                  <div class="p-3 rounded-xl text-xs leading-relaxed ${step0Opt.quality === 'good' ? 'bg-sage text-white' : 'bg-terracotta text-white'}">
+                    ${step0Opt.feedback}
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Step 2 (Revealed once Step 1 has been answered) -->
+              ${prog.step0 !== null ? `
+                <div class="space-y-2 pt-3 border-t border-slate-200">
+                  <p class="text-xs font-bold text-ink">${sc.steps[1].prompt}</p>
+                  <div class="space-y-2">
+                    ${sc.steps[1].options.map((opt, idx) => {
+                      const chosen = prog.step1 === idx;
+                      let cls = 'bg-white border-slate-200 hover:border-slate-300 text-ink';
+                      if (chosen) {
+                        cls = opt.quality === 'good'
+                          ? 'bg-sage-light border-sage text-sage-dark font-semibold'
+                          : 'bg-terracotta-light border-terracotta text-terracotta-dark font-semibold';
+                      }
+                      return `
+                        <button type="button" onclick="selectDilemmaOption('${sc.id}', 1, ${idx})"
+                          class="w-full text-left p-3 rounded-xl border text-xs leading-relaxed transition ${cls}">
+                          ${opt.label}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${step1Opt ? `
+                    <div class="p-3 rounded-xl text-xs leading-relaxed ${step1Opt.quality === 'good' ? 'bg-sage text-white' : 'bg-terracotta text-white'}">
+                      ${step1Opt.feedback}
+                    </div>
+                  ` : ''}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- ÜBUNG D: PRÜFUNGSNAHE FALLBEARBEITUNG ---
+    function updateCaseStudyText(csId, val) {
+      appState.caseStudyTexts[csId] = val;
+      saveState();
+    }
+
+    function toggleCaseStudySelfCheck(csId, checked) {
+      appState.caseStudySelfChecked[csId] = checked;
+      saveState();
+      if (checked) {
+        showToast('Fallbearbeitung als reflektiert markiert!', 'success');
+      }
+    }
+
+    function renderCaseStudies() {
+      const container = document.getElementById('casestudy-container');
+      const studies = CASE_STUDIES.filter(cs => appState.filter === 'all' || cs.spec === appState.filter);
+
+      container.innerHTML = studies.map(cs => {
+        const textVal = appState.caseStudyTexts[cs.id] || '';
+        const isChecked = !!appState.caseStudySelfChecked[cs.id];
+
+        return `
+          <div class="p-5 sm:p-6 rounded-2xl bg-paper border border-slate-200/90 space-y-5 print-break-inside">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${cs.badgeClass}">${cs.badge}</span>
+              <span class="text-xs font-medium text-inkMuted no-print">Automatisch gespeichert</span>
+            </div>
+
+            <h4 class="text-lg sm:text-xl font-bold text-ink">${cs.title}</h4>
+
+            <div class="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-ink leading-relaxed">
+              <strong>Ausgangssituation:</strong> ${cs.caseText}
+            </div>
+
+            <div class="space-y-1.5">
+              <p class="text-xs font-bold uppercase tracking-wider text-inkMuted">Arbeitsaufträge:</p>
+              <ul class="space-y-1 text-xs sm:text-sm font-medium text-ink">
+                ${cs.tasks.map(t => `<li>${t}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div>
+              <label for="textarea-${cs.id}" class="block text-xs font-bold text-ink mb-1.5">Deine schriftliche Fallanalyse &amp; Handlungsplanung:</label>
+              <textarea id="textarea-${cs.id}" rows="6" oninput="updateCaseStudyText('${cs.id}', this.value)"
+                placeholder="Strukturiere deine Antwort nach den drei Arbeitsaufträgen (1. Betroffene AEMR-Artikel & Spezialkonventionen, 2. Analyse mit Tripelmandat, 3. Konkrete Handlungsschritte)..."
+                class="w-full p-4 rounded-2xl bg-white border border-slate-300 text-xs sm:text-sm text-ink leading-relaxed focus:outline-none focus:border-terracotta transition">${textVal}</textarea>
+            </div>
+
+            <!-- Collapsible Model Answer (Hidden in Print unless opened) -->
+            <details class="group rounded-2xl bg-white border border-slate-200 p-4 no-print">
+              <summary class="list-none cursor-pointer flex items-center justify-between text-xs sm:text-sm font-bold text-terracotta">
+                <span>Erwartungshorizont / Musterlösung zur Selbstkontrolle einblenden</span>
+                <span class="group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <div class="mt-3 pt-3 border-t border-slate-100 space-y-2 text-xs sm:text-sm text-ink leading-relaxed">
+                ${cs.modelAnswer.map(p => `<p>${p}</p>`).join('')}
+              </div>
+            </details>
+
+            <label class="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-ink cursor-pointer no-print">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCaseStudySelfCheck('${cs.id}', this.checked)"
+                class="w-4 h-4 rounded border-slate-300 text-sage focus:ring-sage"/>
+              <span>Ich habe meine Fallanalyse mit dem Erwartungshorizont verglichen und abgeschlossen.</span>
+            </label>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. INITIALIZATION
+    // -------------------------------------------------------------------------
+
+    function renderAll() {
+      selectEpoch(appState.selectedEpoch);
+      selectDimension(appState.selectedDimension);
+      selectMandate(appState.selectedMandate);
+      renderVignettes();
+      selectGlobalIssue(appState.selectedGlobalIssue);
+      renderQuiz();
+      renderMatrix();
+      renderDilemmas();
+      renderCaseStudies();
+      switchWorkshopTab(appState.activeWorkshopTab);
+      updateProgressUI();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      // Wire modal buttons
+      document.getElementById('confirm-cancel-btn').addEventListener('click', closeResetModal);
+      document.getElementById('confirm-accept-btn').addEventListener('click', resetAllProgress);
+      document.getElementById('confirm-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'confirm-modal') closeResetModal();
+      });
+
+      renderAll();
+      if (appState.filter !== 'all') {
+        setSpecializationFilter(appState.filter);
+      }
+    });
+  </script>
+</body>
+</html>
